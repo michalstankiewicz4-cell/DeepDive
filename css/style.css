@@ -97,3 +97,11 @@ button:disabled { opacity: .35; cursor: default; }
   padding: 5px 14px; color: var(--c); }
 .chip.on { border-color: var(--c); background: rgba(255, 255, 255, .06); }
 .pantheon .link { margin-top: 0; }
+
+.disclaimer { font-size: 13px; color: var(--muted); font-style: italic; }
+
+/* analiza */
+.analysis { max-width: 520px; margin: 0 auto; text-align: center; padding-top: 14vh; }
+.analysis .skull { font-size: 72px; animation: wobble 1.3s ease-in-out infinite; }
+.analysis .step { color: var(--muted); min-height: 1.6em; }
+@keyframes wobble { 50% { transform: rotate(-8deg) scale(1.08); } }

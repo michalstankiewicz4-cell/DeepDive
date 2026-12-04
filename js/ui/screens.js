@@ -23,9 +23,15 @@ export function showStart() {
   const counts = Object.fromEntries(Object.keys(FIELDS).map(k => [k, SCIENTISTS.filter(s => s.f === k).length]));
   app.innerHTML = `<section class="screen start">
     <h1>Kim byłeś w poprzednim życiu?</h1>
-    <p class="lead">Quiz obejmuje <strong>trzy dziedziny: matematykę, fizykę i logikę</strong>.
-      Odpowiadasz szczerze, co rozumiesz i co potrafisz. Niczego nie liczysz, pytania są wymieszane
-      i nie zdradzają nazwisk. Na końcu dowiesz się, którym uczonym prawdopodobnie byłeś.</p>
+    <p class="lead">…ale najpierw odpowiedz na kilka prostych pytań, a nasz specjalny
+      <strong>algorytm frenologiczny</strong> (opatentowany w 1823 roku, skalibrowany na trzech czaszkach
+      i jednym arbuzie) obliczy, czyja genialna dusza mieszkała w Twojej głowie, zanim przeprowadziłeś się
+      tam Ty i zacząłeś oglądać seriale.</p>
+    <p class="lead">Badanie obejmuje <strong>trzy dziedziny: matematykę, fizykę i logikę</strong>.
+      Niczego nie musisz liczyć, bo algorytm liczy za Ciebie, wyczuwając guzy rozumu przez ekran
+      (dla lepszego kontaktu możesz przyłożyć czoło do monitora). Pytania są wymieszane, żeby duchy uczonych
+      nie podpowiadały. Odpowiadaj szczerze: duchy uczonych wyczuwają ściemę szybciej niż recenzenci.</p>
+    <p class="disclaimer">Frenologia jest pseudonauką. Ten quiz też. Ale przynajmniej o tym wie.</p>
     <div class="fields">${Object.entries(FIELDS).map(([k, f]) =>
       `<span class="tag big" style="--c:${f.color}">${f.name} · ${counts[k]}</span>`).join('')}</div>
     <h2>Wybierz długość</h2>
@@ -41,7 +47,7 @@ export function showStart() {
 /* ---------- QUIZ ---------- */
 function showQuiz(quiz) {
   const render = () => {
-    if (quiz.done) return showResults(quiz);
+    if (quiz.done) return showAnalysis(quiz);
     const q = quiz.current, n = quiz.questions.length;
     app.innerHTML = `<section class="screen quiz">
       <div class="progress"><div style="width:${(quiz.pos / n) * 100}%"></div></div>
@@ -57,14 +63,42 @@ function showQuiz(quiz) {
       <p class="hint">Skróty: 1 / 2 / 3, Backspace = wstecz</p></section>`;
     app.querySelectorAll('.ans').forEach(b => b.onclick = () => { quiz.answer(+b.dataset.v); render(); });
     app.querySelector('#back').onclick = () => { quiz.back(); render(); };
-    app.querySelector('#finish').onclick = () => showResults(quiz);
+    app.querySelector('#finish').onclick = () => showAnalysis(quiz);
   };
+  const next = () => (quiz.done ? showAnalysis(quiz) : render());
   setKeys(e => {
     const a = ANSWERS.find(x => x.key === e.key);
-    if (a) { quiz.answer(a.value); render(); }
+    if (a) { quiz.answer(a.value); next(); }
     else if (e.key === 'Backspace') { e.preventDefault(); quiz.back(); render(); }
   });
   render();
+}
+
+/* ---------- ANALIZA FRENOLOGICZNA ---------- */
+const ANALYSIS_STEPS = [
+  'Kalibruję czaszkomierz…',
+  'Wyczuwam guz rozumu przez ekran…',
+  'Porównuję z czaszką wzorcową (i arbuzem)…',
+  'Odsiewam wpływ seriali…',
+  'Konsultuję wynik z duchami…',
+];
+
+function showAnalysis(quiz) {
+  setKeys(null);
+  app.innerHTML = `<section class="screen analysis">
+    <div class="skull">🧠</div>
+    <h2>Algorytm frenologiczny pracuje</h2>
+    <p class="step"></p>
+    <div class="progress"><div></div></div></section>`;
+  const step = app.querySelector('.step'), bar = app.querySelector('.progress div');
+  let i = 0;
+  const tick = () => {
+    if (i >= ANALYSIS_STEPS.length) return showResults(quiz);
+    step.textContent = ANALYSIS_STEPS[i];
+    bar.style.width = `${((i + 1) / ANALYSIS_STEPS.length) * 100}%`;
+    i++; setTimeout(tick, 650);
+  };
+  tick();
 }
 
 /* ---------- WYNIK ---------- */
