@@ -105,3 +105,14 @@ button:disabled { opacity: .35; cursor: default; }
 .analysis .skull { font-size: 72px; animation: wobble 1.3s ease-in-out infinite; }
 .analysis .step { color: var(--muted); min-height: 1.6em; }
 @keyframes wobble { 50% { transform: rotate(-8deg) scale(1.08); } }
+
+/* paski przewijania */
+* { scrollbar-width: thin; scrollbar-color: #4a4f72 transparent; }
+.tl-scroll:hover { scrollbar-color: var(--gold) transparent; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #3a3f60; border-radius: 99px; border: 2px solid var(--bg); }
+::-webkit-scrollbar-thumb:hover { background: var(--gold); }
+::-webkit-scrollbar-corner { background: transparent; }
+.tl-scroll::-webkit-scrollbar-thumb { border-color: var(--bg2); }
+.tl-scroll { scrollbar-gutter: stable; }

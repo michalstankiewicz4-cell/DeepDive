@@ -3,6 +3,10 @@
 Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersje: [SemVer](https://semver.org/lang/pl/).
 Numer wersji trzymany jest w `js/version.js`.
 
+## [1.2.1] – 2026-12-05
+### Zmienione
+- Paski przewijania w stylu strony (cienkie, złote przy najechaniu).
+
 ## [1.2.0] – 2026-12-05
 ### Dodane
 - SEO: tytuł, opis, canonical, Open Graph, Twitter Card, dane strukturalne JSON-LD.
