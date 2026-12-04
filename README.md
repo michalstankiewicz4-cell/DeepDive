@@ -20,6 +20,9 @@ js/ui/screens.js      ekrany: start, quiz, wynik, uczeni
 js/ui/timeline.js     oś czasu (SVG)
 js/ui/card.js         karta uczonego
 js/ui/medallion.js    generowany medalion
+img/                  miniatura OG, favicon
+tools/og.html         generator miniatury (otwórz na serwerze, zrób zrzut 1200×630)
+robots.txt, sitemap.xml
 ```
 
 ## Rozwój

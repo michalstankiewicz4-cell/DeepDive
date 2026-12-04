@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /tools/
+
+Sitemap: https://michalstankiewicz4-cell.github.io/DeepDive/sitemap.xml

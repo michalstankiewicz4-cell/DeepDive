@@ -3,6 +3,13 @@
 Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersje: [SemVer](https://semver.org/lang/pl/).
 Numer wersji trzymany jest w `js/version.js`.
 
+## [1.2.0] – 2026-12-05
+### Dodane
+- SEO: tytuł, opis, canonical, Open Graph, Twitter Card, dane strukturalne JSON-LD.
+- Miniatura do udostępniania `img/og.jpg` (1200×630), favicon, ikona Apple.
+- `robots.txt`, `sitemap.xml`, statyczna treść startowa widoczna bez JS.
+- `tools/og.html`: generator miniatury z medalionów.
+
 ## [1.1.0] – 2026-12-05
 ### Dodane
 - Zabawne intro o „algorytmie frenologicznym” i przymrużone oko w stopce startu.
