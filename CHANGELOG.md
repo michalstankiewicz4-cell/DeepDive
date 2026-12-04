@@ -3,6 +3,11 @@
 Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersje: [SemVer](https://semver.org/lang/pl/).
 Numer wersji trzymany jest w `js/version.js`.
 
+## [1.3.0] – 2026-12-05
+### Zmienione
+- Widok uczonych: wybór dziedziny podświetla jej uczonych na osi czasu i w kartach (reszta przygasa) zamiast ich ukrywać.
+- Tag dziedziny na karcie jest klikalny i działa jak filtr.
+
 ## [1.2.1] – 2026-12-05
 ### Zmienione
 - Paski przewijania w stylu strony (cienkie, złote przy najechaniu).

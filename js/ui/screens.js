@@ -172,10 +172,19 @@ export function showPantheon() {
     },
   });
   app.querySelector('#home').onclick = showStart;
-  app.querySelectorAll('.chip').forEach(ch => ch.onclick = () => {
-    app.querySelectorAll('.chip').forEach(c => c.classList.toggle('on', c === ch));
-    app.querySelectorAll('#grid .card').forEach(c =>
-      c.hidden = ch.dataset.f !== 'all' && c.dataset.field !== ch.dataset.f);
+  // Podświetlenie dziedziny: jej uczeni na osi czasu i w kartach świecą, reszta przygasa.
+  const pick = f => {
+    const root = app.querySelector('.pantheon');
+    root.dataset.hl = f;
+    app.querySelectorAll('.chip').forEach(c => c.classList.toggle('on', c.dataset.f === f));
+    app.querySelectorAll('#grid .card').forEach(c => c.classList.toggle('hl', f !== 'all' && c.dataset.field === f));
+    app.querySelectorAll('.tl-item').forEach(g => g.classList.toggle('hl', f !== 'all' && byId[g.dataset.id].f === f));
+  };
+  app.querySelectorAll('.chip').forEach(ch => ch.onclick = () => pick(ch.dataset.f));
+  app.querySelectorAll('#grid .card .tag').forEach(t => {
+    t.classList.add('clickable');
+    t.title = 'Podświetl całą dziedzinę';
+    t.onclick = () => pick(t.closest('.card').dataset.field);
   });
   window.scrollTo(0, 0);
 }

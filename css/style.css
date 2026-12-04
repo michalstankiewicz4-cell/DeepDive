@@ -116,3 +116,14 @@ button:disabled { opacity: .35; cursor: default; }
 ::-webkit-scrollbar-corner { background: transparent; }
 .tl-scroll::-webkit-scrollbar-thumb { border-color: var(--bg2); }
 .tl-scroll { scrollbar-gutter: stable; }
+
+/* podświetlanie dziedziny w widoku uczonych */
+.tag.clickable { cursor: pointer; }
+.tag.clickable:hover { background: rgba(255, 255, 255, .08); }
+.card { transition: box-shadow .3s, opacity .3s, transform .3s; }
+.pantheon:not([data-hl="all"]):not(:not([data-hl])) .card:not(.hl) { opacity: .28; }
+.pantheon .card.hl { box-shadow: 0 0 0 1.5px var(--c, var(--gold)), 0 0 24px -6px var(--c, var(--gold)); transform: translateY(-2px); }
+.card[data-field="m"] { --c: #e8b04b; } .card[data-field="f"] { --c: #5fb3e8; } .card[data-field="l"] { --c: #c27be8; }
+.pantheon:not([data-hl="all"]):not(:not([data-hl])) .tl-item:not(.hl) { opacity: .12 !important; }
+.pantheon .tl-item.hl { opacity: 1 !important; }
+.pantheon .tl-item.hl .tl-label { font-weight: 700; }
