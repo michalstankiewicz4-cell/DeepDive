@@ -3,6 +3,10 @@
 Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersje: [SemVer](https://semver.org/lang/pl/).
 Numer wersji trzymany jest w `js/version.js`.
 
+## [1.3.1] – 2026-12-05
+### Dodane
+- Zabawna informacja o prywatności: strona nie zapisuje ani nie wysyła żadnych danych.
+
 ## [1.3.0] – 2026-12-05
 ### Zmienione
 - Widok uczonych: wybór dziedziny podświetla jej uczonych na osi czasu i w kartach (reszta przygasa) zamiast ich ukrywać.

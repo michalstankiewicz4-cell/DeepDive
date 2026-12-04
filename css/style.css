@@ -127,3 +127,6 @@ button:disabled { opacity: .35; cursor: default; }
 .pantheon:not([data-hl="all"]):not(:not([data-hl])) .tl-item:not(.hl) { opacity: .12 !important; }
 .pantheon .tl-item.hl { opacity: 1 !important; }
 .pantheon .tl-item.hl .tl-label { font-weight: 700; }
+
+.privacy { font-size: 14px; color: #b9b4a4; max-width: 720px; border-left: 2px solid var(--gold);
+  padding: 6px 0 6px 14px; margin: 14px 0 6px; }

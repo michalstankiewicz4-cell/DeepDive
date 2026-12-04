@@ -32,6 +32,9 @@ export function showStart() {
       (dla lepszego kontaktu możesz przyłożyć czoło do monitora). Pytania są wymieszane, żeby duchy uczonych
       nie podpowiadały. Odpowiadaj szczerze: duchy uczonych wyczuwają ściemę szybciej niż recenzenci.</p>
     <p class="disclaimer">Frenologia jest pseudonauką. Ten quiz też. Ale przynajmniej o tym wie.</p>
+    <p class="privacy">🍪 <strong>Zero ciasteczek, zero śmieci.</strong> Algorytm bada Twoją czaszkę wyłącznie
+      na miejscu, w Twojej przeglądarce. Nic nie zapisuje, nic nie wysyła i nikogo nie śledzi. Kiedy zamkniesz kartę,
+      Twoja poprzednia inkarnacja wraca w zaświaty, a my zapominamy, że w ogóle tu byłeś. Nawet arbuz nic nie pamięta.</p>
     <div class="fields">${Object.entries(FIELDS).map(([k, f]) =>
       `<span class="tag big" style="--c:${f.color}">${f.name} · ${counts[k]}</span>`).join('')}</div>
     <h2>Wybierz długość</h2>
