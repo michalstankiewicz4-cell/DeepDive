@@ -1,0 +1,32 @@
+# DeepDive · Kim byłeś w poprzednim życiu?
+
+Quiz z matematyki, fizyki i logiki. Odpowiadasz, co rozumiesz i co potrafisz, a na końcu dowiadujesz się,
+którym uczonym prawdopodobnie byłeś. Wynik pokazuje też oś czasu ze wszystkimi uczonymi.
+
+Strona: https://michalstankiewicz4-cell.github.io/DeepDive/
+
+## Struktura
+
+```
+index.html            punkt wejścia
+css/style.css         style
+js/main.js            start aplikacji
+js/version.js         numer wersji (SemVer)
+js/utils.js           pomocnicze funkcje
+js/data/scientists.js baza uczonych i pytań
+js/quiz/engine.js     budowanie puli pytań, poziomy
+js/quiz/scoring.js    punktacja i ranking
+js/ui/screens.js      ekrany: start, quiz, wynik, uczeni
+js/ui/timeline.js     oś czasu (SVG)
+js/ui/card.js         karta uczonego
+js/ui/medallion.js    generowany medalion
+```
+
+## Rozwój
+
+- Nowy uczony: dopisz obiekt w `js/data/scientists.js`.
+- Nowy poziom (np. z prostymi obliczeniami): dodaj wpis w `LEVELS` w `js/quiz/engine.js`
+  i pytania typu `calc` w danych.
+- Przy każdej zmianie podbij `js/version.js` i dopisz wpis do `CHANGELOG.md`.
+
+Lokalnie: `npx serve .` (moduły ES wymagają serwera, nie działają z `file://`).
