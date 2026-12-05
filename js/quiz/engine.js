@@ -4,28 +4,29 @@ import { SCIENTISTS } from '../data/scientists.js';
 import { CALC } from '../data/calc.js';
 import { FORMULAS } from '../data/formulas.js';
 import { shuffle } from '../utils.js';
+import { t } from '../i18n/index.js';
 
 export const ANSWERS = [
-  { key: '1', label: 'Tak', value: 2 },
-  { key: '2', label: 'Trochę', value: 1 },
-  { key: '3', label: 'Nie', value: 0 },
+  { key: '1', label: t('ansYes'), value: 2 },
+  { key: '2', label: t('ansPartly'), value: 1 },
+  { key: '3', label: t('ansNo'), value: 0 },
 ];
 
 export const LEVELS = {
-  quick:  { name: 'Szybki',  perScientist: 1, desc: '1 pytanie na uczonego' },
-  normal: { name: 'Średni',  perScientist: 2, desc: '2 pytania na uczonego' },
-  full:   { name: 'Pełny',   perScientist: 3, desc: 'wszystkie pytania' },
+  quick:  { name: t('lvlQuick'),  perScientist: 1, desc: t('lvlQuickDesc') },
+  normal: { name: t('lvlNormal'), perScientist: 2, desc: t('lvlNormalDesc') },
+  full:   { name: t('lvlFull'),   perScientist: 3, desc: t('lvlFullDesc') },
 };
 
 // Zadania (a/b/c + „Nie wiem”): dobra odpowiedź 2 pkt, zła lub „Nie wiem” 0 pkt.
 export const CALC_LETTERS = ['a', 'b', 'c'];
-export const DONT_KNOW = { key: 'd', label: 'Nie wiem' };
+export const DONT_KNOW = { key: 'd', label: t('dontKnow') };
 
 // Pula zadań uczonego: zadanie tekstowe + warianty „uzupełnij wzór”.
 function taskPool(sid) {
   const pool = [];
   if (CALC[sid]) pool.push({ text: CALC[sid].t, o: CALC[sid].o });
-  for (const f of FORMULAS[sid] || []) pool.push({ text: 'Uzupełnij brakujący element wzoru:', formula: f.f, o: f.o });
+  for (const f of FORMULAS[sid] || []) pool.push({ text: t('fillFormula'), formula: f.f, o: f.o });
   return pool;
 }
 

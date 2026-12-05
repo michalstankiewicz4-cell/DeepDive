@@ -1,0 +1,10 @@
+// English overrides for formulas that contain words. id → array matching FORMULAS[id]; null = keep as is.
+export default {
+  archimedes: [{ f: 'A<sub>circle</sub> = π · r<sup>□</sup>' }],
+  fermat:     [{ f: 'xⁿ + yⁿ □ zⁿ  (for n > 2, natural numbers)' }],
+  dalton:     [{ f: 'H₂SO□  (sulfuric acid)' }],
+  shannon:    [{ f: 'number of bits = log<sub>□</sub> N' }],
+  codd:       [{ f: 'SELECT * □ scientists' }],
+  euler:      [null, { f: 'V − E + F = □' }],
+  leavitt:    [{ f: 'brightness ∝ 1 / r<sup>□</sup>' }],
+};

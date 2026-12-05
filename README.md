@@ -18,6 +18,9 @@ js/data/fields/       logika.js, chemia.js, informatyka.js, astronomia.js, liter
 js/data/calc.js       zadania z obliczeniami (a/b/c)
 js/data/formulas.js   zadania „uzupełnij wzór”
 js/ui/certificate.js  certyfikat (canvas → PDF/PNG, bez bibliotek)
+js/ui/share.js        udostępnianie wyniku linkiem
+js/i18n/              tłumaczenia: ui.js (interfejs), en/ (dane po angielsku), apply.js
+tools/validate.mjs    walidacja danych (npm run validate, uruchamiana też w CI)
 js/quiz/engine.js     budowanie puli pytań, poziomy
 js/quiz/scoring.js    punktacja i ranking
 js/ui/screens.js      ekrany: start, quiz, wynik, uczeni
@@ -35,6 +38,7 @@ robots.txt, sitemap.xml
 - Nowa dziedzina: nowy plik w `js/data/fields/`, wpis w `FIELDS` i import w `scientists.js`.
 - Nowy poziom (np. z prostymi obliczeniami): dodaj wpis w `LEVELS` w `js/quiz/engine.js`
   i pytania typu `calc` w danych.
+- Nowy uczony wymaga też tłumaczenia w `js/i18n/en/` (walidator przypomni).
 - Przy każdej zmianie podbij `js/version.js` i dopisz wpis do `CHANGELOG.md`.
 
 Lokalnie: `npx serve .` (moduły ES wymagają serwera, nie działają z `file://`).

@@ -3,6 +3,7 @@
 import { FIELDS } from '../data/scientists.js';
 import { formatYears } from '../utils.js';
 import { medallion } from './medallion.js';
+import { t } from '../i18n/index.js';
 
 const W = 2339, H = 1654;                 // A4 poziomo, ok. 200 dpi
 const GOLD = '#c9952e', INK = '#2b2418', PAPER = '#f7f0de';
@@ -34,6 +35,7 @@ function fit(ctx, text, maxW, size, family, weight = '') {
 }
 
 function seal(ctx, x, y, r) {
+  const text = t('cSeal');
   ctx.save(); ctx.translate(x, y);
   const g = ctx.createRadialGradient(-r * .3, -r * .3, r * .1, 0, 0, r);
   g.addColorStop(0, '#e9c46a'); g.addColorStop(1, '#a8741c');
@@ -45,7 +47,6 @@ function seal(ctx, x, y, r) {
   ctx.closePath(); ctx.fill();
   ctx.strokeStyle = '#fff6'; ctx.lineWidth = 3;
   ctx.beginPath(); ctx.arc(0, 0, r * 0.72, 0, Math.PI * 2); ctx.stroke();
-  const text = 'ALGORYTM FRENOLOGICZNY · 1823 · ';
   ctx.fillStyle = '#fffbe9'; ctx.font = `bold ${r * 0.13}px ${SANS}`; ctx.textAlign = 'center';
   [...text].forEach((ch, i) => {
     ctx.save(); ctx.rotate((i / text.length) * Math.PI * 2);
@@ -84,15 +85,15 @@ export async function drawCertificate(canvas, r, quiz, person) {
 
   // nagłówek
   ctx.letterSpacing = '12px';
-  centered(ctx, 'CERTYFIKAT REINKARNACJI', 230, `600 40px ${SANS}`, GOLD);
+  centered(ctx, t('cOver'), 230, `600 40px ${SANS}`, GOLD);
   ctx.letterSpacing = '0px';
-  centered(ctx, 'Świadectwo Poprzedniego Życia', 345, `92px ${SERIF}`);
-  centered(ctx, 'Niniejszym zaświadcza się, że', 445, `italic 40px ${SERIF}`, '#5a4e3a');
-  const who = person.trim() || 'Posiadacz tej czaszki';
+  centered(ctx, t('cTitle'), 345, `92px ${SERIF}`);
+  centered(ctx, t('cHereby'), 445, `italic 40px ${SERIF}`, '#5a4e3a');
+  const who = person.trim() || t('cAnon');
   centered(ctx, who, 560, fit(ctx, who, 1500, 100, SERIF, 'bold'));
   ctx.strokeStyle = GOLD; ctx.lineWidth = 2;
   ctx.beginPath(); ctx.moveTo(W / 2 - 600, 590); ctx.lineTo(W / 2 + 600, 590); ctx.stroke();
-  centered(ctx, 'w poprzednim życiu był(a) najprawdopodobniej', 670, `italic 40px ${SERIF}`, '#5a4e3a');
+  centered(ctx, t('cWas'), 670, `italic 40px ${SERIF}`, '#5a4e3a');
 
   // zwycięzca z medalionem
   const medal = await loadSvg(medallion(w, 300));
@@ -101,7 +102,7 @@ export async function drawCertificate(canvas, r, quiz, person) {
   ctx.font = fit(ctx, w.n, 880, 96, SERIF, 'bold'); ctx.fillStyle = INK;
   ctx.fillText(w.n, W / 2 - 340, 810);
   ctx.font = `40px ${SANS}`; ctx.fillStyle = '#5a4e3a';
-  ctx.fillText(`${formatYears(w)}  ·  ${field.name}  ·  dopasowanie ${Math.round(r.winner.pct * 100)}%`, W / 2 - 340, 880);
+  ctx.fillText(`${formatYears(w)}  ·  ${field.name}  ·  ${t('match', { p: Math.round(r.winner.pct * 100) })}`, W / 2 - 340, 880);
   ctx.font = `italic 32px ${SERIF}`;
   const desc = w.d.length > 95 ? w.d.slice(0, 92).replace(/\s+\S*$/, '') + '…' : w.d;
   ctx.fillText(desc, W / 2 - 340, 945);
@@ -117,21 +118,21 @@ export async function drawCertificate(canvas, r, quiz, person) {
     ctx.font = `28px ${SANS}`; ctx.fillStyle = '#6b5f4a';
     ctx.fillText(FIELDS[k].name, x, 1155);
   });
-  if (r.calc.asked) centered(ctx, `Zadania z obliczeniami: ${r.calc.right} / ${r.calc.asked} poprawnie`, 1225, `30px ${SANS}`, '#6b5f4a');
+  if (r.calc.asked) centered(ctx, t('cTasks', { r: r.calc.right, n: r.calc.asked }), 1225, `30px ${SANS}`, '#6b5f4a');
 
   // podpisy i pieczęć
-  signature(ctx, 520, 1380, 'F. J. Gall', 'Główny Frenolog');
-  signature(ctx, W - 520, 1380, 'J. Spurzheim', 'Kierownik Działu Czaszek');
-  seal(ctx, W / 2, 1385, 125);
+  signature(ctx, 520, 1380, 'F. J. Gall', t('cRole1'));
+  signature(ctx, W - 520, 1380, 'J. Spurzheim', t('cRole2'));
+  seal(ctx, W / 2, 1362, 105);
 
   // stopka
-  const date = new Date().toLocaleDateString('pl-PL', { day: 'numeric', month: 'long', year: 'numeric' });
+  const date = new Date().toLocaleDateString(t('locale'), { day: 'numeric', month: 'long', year: 'numeric' });
   const no = Math.random().toString(16).slice(2, 8).toUpperCase();
   ctx.textAlign = 'left'; ctx.font = `24px ${SANS}`; ctx.fillStyle = '#8a7c63';
-  ctx.fillText(`Wydano: ${date}  ·  Nr ${no}`, 140, H - 125);
+  ctx.fillText(t('cIssued', { d: date, no }), 140, H - 125);
   ctx.textAlign = 'right';
   ctx.fillText('michalstankiewicz4-cell.github.io/DeepDive', W - 140, H - 125);
-  centered(ctx, 'Certyfikat nie jest uznawany przez żaden urząd, uczelnię ani dział HR. Rekrutera może jednak rozbawić.',
+  centered(ctx, t('cDisclaimer'),
     H - 168, `italic 24px ${SERIF}`, '#8a7c63');
 }
 
@@ -156,7 +157,7 @@ function jpegToPdf(jpeg, wPx, hPx) {
   });
   const content = `q ${PW} 0 0 ${PH} 0 0 cm /Im0 Do Q`;
   obj(5, () => push(enc(`<< /Length ${content.length} >>\nstream\n${content}\nendstream`)));
-  obj(6, () => push(enc('<< /Title (Certyfikat reinkarnacji) /Producer (DeepDive) >>')));
+  obj(6, () => push(enc('<< /Title (DeepDive - Certificate of Reincarnation) /Producer (DeepDive) >>')));
   const xref = len;
   let x = `xref\n0 7\n0000000000 65535 f \n`;
   for (let i = 1; i <= 6; i++) x += `${String(offsets[i]).padStart(10, '0')} 00000 n \n`;
@@ -173,28 +174,28 @@ function download(blob, name) {
   setTimeout(() => URL.revokeObjectURL(a.href), 2000);
 }
 
-const fileName = (r, ext) => `certyfikat-${r.winner.s.id}.${ext}`;
+const fileName = (r, ext) => `${t('cFile')}-${r.winner.s.id}.${ext}`;
 
 /* ---------- okno ---------- */
 
 export function openCertificate(r, quiz) {
   const box = document.createElement('div');
   box.className = 'modal';
-  box.innerHTML = `<div class="modal-card" role="dialog" aria-label="Certyfikat">
-    <h2>🎓 Certyfikat do CV</h2>
-    <p class="muted">Wpisz imię i nazwisko (opcjonalnie). Certyfikat powstaje w Twojej przeglądarce, nic nie jest zapisywane ani wysyłane.</p>
-    <input type="text" id="cert-name" maxlength="60" placeholder="Imię i nazwisko" autocomplete="name">
+  box.innerHTML = `<div class="modal-card" role="dialog" aria-label="${t('certTitle')}">
+    <h2>${t('certTitle')}</h2>
+    <p class="muted">${t('certNote')}</p>
+    <input type="text" id="cert-name" maxlength="60" placeholder="${t('certNamePh')}" autocomplete="name">
     <canvas id="cert-canvas"></canvas>
     <div class="actions">
-      <button class="level cert-btn" id="cert-pdf"><b>Pobierz PDF</b></button>
-      <button class="level" id="cert-png"><b>Pobierz PNG</b></button>
-      <button class="level" id="cert-close"><b>Zamknij</b></button>
+      <button class="level cert-btn" id="cert-pdf"><b>${t('certPdf')}</b></button>
+      <button class="level" id="cert-png"><b>${t('certPng')}</b></button>
+      <button class="level" id="cert-close"><b>${t('close')}</b></button>
     </div></div>`;
   document.body.append(box);
   const canvas = box.querySelector('#cert-canvas'), input = box.querySelector('#cert-name');
-  let t;
+  let timer;
   const redraw = () => drawCertificate(canvas, r, quiz, input.value);
-  input.oninput = () => { clearTimeout(t); t = setTimeout(redraw, 200); };
+  input.oninput = () => { clearTimeout(timer); timer = setTimeout(redraw, 200); };
   redraw();
   const close = () => { box.remove(); document.removeEventListener('keydown', esc); };
   const esc = e => { if (e.key === 'Escape') close(); };

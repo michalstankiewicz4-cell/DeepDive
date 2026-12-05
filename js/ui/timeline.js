@@ -1,6 +1,7 @@
 // Oś czasu życia uczonych (SVG). Skala łamana: starożytność ściśnięta, nowożytność rozciągnięta.
 import { SCIENTISTS, FIELDS } from '../data/scientists.js';
 import { formatYears } from '../utils.js';
+import { t } from '../i18n/index.js';
 
 const Y0 = -650, YB = 1400, Y1 = 2030, BREAK = 0.24;
 
@@ -24,8 +25,8 @@ export function renderTimeline(container, { pctById = {}, winnerId = null, onPic
 
   const ticks = [-600, -400, -200, 1, 200, 400, 600, 800, 1000, 1200, 1400,
     1500, 1600, 1700, 1800, 1900, 2000];
-  const tickSvg = ticks.map(t => `<g><line x1="${x(t)}" x2="${x(t)}" y1="${TOP - 10}" y2="${H - 26}" class="tl-grid"/>
-    <text x="${x(t)}" y="${H - 10}" class="tl-tick" text-anchor="middle">${t < 0 ? -t + ' p.n.e.' : t}</text></g>`).join('');
+  const tickSvg = ticks.map(y => `<g><line x1="${x(y)}" x2="${x(y)}" y1="${TOP - 10}" y2="${H - 26}" class="tl-grid"/>
+    <text x="${x(y)}" y="${H - 10}" class="tl-tick" text-anchor="middle">${y < 0 ? -y + ' ' + t('bc') : y}</text></g>`).join('');
 
   const bars = placed.map(({ s, x1, x2, lane }) => {
     const y = TOP + lane * LANE;
@@ -33,14 +34,14 @@ export function renderTimeline(container, { pctById = {}, winnerId = null, onPic
     const op = p === undefined ? 0.35 : 0.25 + 0.75 * p;
     const win = s.id === winnerId;
     return `<g class="tl-item${win ? ' tl-win' : ''}" data-id="${s.id}" style="opacity:${op}">
-      <title>${s.n} (${formatYears(s)})${p !== undefined ? ` · dopasowanie ${Math.round(p * 100)}%` : ''}</title>
+      <title>${s.n} (${formatYears(s)})${p !== undefined ? ` · ${t('matchShort')} ${Math.round(p * 100)}%` : ''}</title>
       <rect x="${x1}" y="${y}" width="${x2 - x1}" height="10" rx="5" fill="${FIELDS[s.f].color}"/>
       <text x="${x1}" y="${y + 21}" class="tl-label">${win ? '★ ' : ''}${s.n}</text></g>`;
   }).join('');
 
   container.innerHTML = `<div class="tl-scroll"><svg class="timeline" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">
     <line x1="${x(YB)}" x2="${x(YB)}" y1="${TOP - 20}" y2="${H - 26}" class="tl-break"/>
-    <text x="${x(YB) + 6}" y="${TOP - 24}" class="tl-tick">skala zmienia się od 1400 r.</text>
+    <text x="${x(YB) + 6}" y="${TOP - 24}" class="tl-tick">${t('scaleNote')}</text>
     ${tickSvg}${bars}</svg></div>`;
 
   container.querySelectorAll('.tl-item').forEach(g =>

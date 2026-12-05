@@ -1,3 +1,5 @@
+import { t, LANG } from './i18n/index.js';
+
 export const $ = (sel, root = document) => root.querySelector(sel);
 
 export function el(tag, attrs = {}, ...children) {
@@ -19,9 +21,9 @@ const yr = y => (y < 0 ? `${-y}` : `${y}`);
 
 export function formatYears(s) {
   const [b, d] = s.y;
-  const ok = s.a ? 'ok. ' : '';
-  if (b < 0 && d < 0) return `${ok}${yr(b)}–${yr(d)} p.n.e.`;
-  if (b < 0) return `${ok}${yr(b)} p.n.e.–${d} n.e.`;
+  const ok = s.a ? t('approx') : '';
+  if (b < 0 && d < 0) return `${ok}${yr(b)}–${yr(d)} ${t('bc')}`;
+  if (b < 0) return `${ok}${yr(b)} ${t('bc')}–${d} ${t('ad')}`;
   return `${ok}${b}–${d}`;
 }
 
@@ -34,13 +36,13 @@ export function shuffle(arr) {
   return a;
 }
 
-export const wikiUrl = s => `https://pl.wikipedia.org/w/index.php?search=${encodeURIComponent(s.n)}`;
+export const wikiUrl = s => `https://${LANG}.wikipedia.org/w/index.php?search=${encodeURIComponent(s.n)}`;
 
 export function era(year) {
-  if (year < 500) return 'starożytność';
-  if (year < 1450) return 'średniowiecze';
-  if (year < 1700) return 'renesans i rewolucja naukowa';
-  if (year < 1800) return 'oświecenie';
-  if (year < 1900) return 'wiek XIX';
-  return 'wiek XX';
+  if (year < 500) return t('eraAncient');
+  if (year < 1450) return t('eraMedieval');
+  if (year < 1700) return t('eraRenaissance');
+  if (year < 1800) return t('eraEnlightenment');
+  if (year < 1900) return t('era19');
+  return t('era20');
 }

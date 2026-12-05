@@ -3,6 +3,15 @@
 Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersje: [SemVer](https://semver.org/lang/pl/).
 Numer wersji trzymany jest w `js/version.js`.
 
+## [1.7.0] – 2026-12-05
+### Dodane
+- Wersja angielska całego quizu: interfejs, 116 postaci, pytania, zadania, wzory, certyfikat (`js/i18n/`).
+  Język wykrywany z przeglądarki (polski dla polskiej przeglądarki, w pozostałych angielski), przełącznik PL/EN zapisuje wybór tylko w adresie (`?lang=`).
+- Udostępnianie wyniku: link `#r=<uczony>.<procent>` otwiera kartę uczonego z zachętą do quizu; na telefonie systemowe menu udostępniania, na komputerze kopiowanie do schowka.
+- Walidacja danych (`tools/validate.mjs`, `npm run validate`) uruchamiana przed każdym deployem; błąd w danych zatrzymuje publikację.
+### Zmienione
+- SEO głównie po angielsku (tytuł, opisy, Open Graph, JSON-LD, treść statyczna), z hreflang dla PL/EN; angielska miniatura.
+
 ## [1.6.2] – 2026-12-05
 ### Dodane
 - Stopka: telefon kontaktowy (klikalny na telefonach).

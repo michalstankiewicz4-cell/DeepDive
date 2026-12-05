@@ -1,8 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://michalstankiewicz4-cell.github.io/DeepDive/</loc>
     <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://michalstankiewicz4-cell.github.io/DeepDive/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://michalstankiewicz4-cell.github.io/DeepDive/?lang=pl"/>
     <image:image><image:loc>https://michalstankiewicz4-cell.github.io/DeepDive/img/og.jpg</image:loc></image:image>
   </url>
 </urlset>
