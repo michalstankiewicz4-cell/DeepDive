@@ -30,8 +30,8 @@ export function showStart() {
       <strong>algorytm frenologiczny</strong> (opatentowany w 1823 roku przez Franza Josepha Galla we współpracy z Johannem Spurzheimem, skalibrowany na trzech czaszkach
       i jednym arbuzie) obliczy, czyja genialna dusza mieszkała w Twojej głowie, zanim przeprowadziłeś się
       tam Ty i zacząłeś oglądać seriale.</p>
-    <p class="lead">Badanie obejmuje <strong>sześć dziedzin: matematykę, fizykę, logikę, chemię, informatykę
-      i astronomię</strong>. Możesz wyłączyć te, z którymi Twoja czaszka jest skłócona.
+    <p class="lead">Badanie obejmuje <strong>siedem dziedzin: matematykę, fizykę, logikę, chemię, informatykę,
+      astronomię oraz literaturę naukową i SF</strong>. Możesz wyłączyć te, z którymi Twoja czaszka jest skłócona.
       W wersji podstawowej niczego nie musisz liczyć, bo algorytm liczy za Ciebie, wyczuwając guzy rozumu przez ekran
       (dla lepszego kontaktu możesz przyłożyć czoło do monitora). Pytania są wymieszane, żeby duchy uczonych
       nie podpowiadały. Odpowiadaj szczerze: duchy uczonych wyczuwają ściemę szybciej niż recenzenci.</p>
@@ -224,7 +224,7 @@ export function showPantheon() {
   app.innerHTML = `<section class="screen pantheon">
     <button class="link" id="home">← Start</button>
     <h1>Uczeni</h1>
-    <p class="muted">${SCIENTISTS.length} uczonych z sześciu dziedzin: matematyki, fizyki, logiki, chemii, informatyki i astronomii.</p>
+    <p class="muted">${SCIENTISTS.length} uczonych i pisarzy z siedmiu dziedzin: matematyki, fizyki, logiki, chemii, informatyki, astronomii oraz literatury naukowej i SF.</p>
     <div class="filters"><button class="chip on" data-f="all">Wszyscy</button>${Object.entries(FIELDS).map(([k, f]) =>
       `<button class="chip" data-f="${k}" style="--c:${f.color}">${f.name}</button>`).join('')}</div>
     <div id="tl"></div>

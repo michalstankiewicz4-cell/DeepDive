@@ -1,6 +1,6 @@
 # DeepDive · Kim byłeś w poprzednim życiu?
 
-Quiz z matematyki, fizyki, logiki, chemii, informatyki i astronomii. Odpowiadasz, co rozumiesz i co potrafisz, a na końcu dowiadujesz się,
+Quiz z matematyki, fizyki, logiki, chemii, informatyki, astronomii oraz literatury naukowej i SF. Odpowiadasz, co rozumiesz i co potrafisz, a na końcu dowiadujesz się,
 którym uczonym prawdopodobnie byłeś. Wynik pokazuje też oś czasu ze wszystkimi uczonymi.
 
 Strona: https://michalstankiewicz4-cell.github.io/DeepDive/
@@ -14,7 +14,7 @@ js/main.js            start aplikacji
 js/version.js         numer wersji (SemVer)
 js/utils.js           pomocnicze funkcje
 js/data/scientists.js baza uczonych i pytań (matematyka, fizyka, logika) + złączenie dziedzin
-js/data/fields/       chemia.js, informatyka.js, astronomia.js
+js/data/fields/       logika.js, chemia.js, informatyka.js, astronomia.js, literatura.js
 js/data/calc.js       zadania z obliczeniami (a/b/c)
 js/data/formulas.js   zadania „uzupełnij wzór”
 js/ui/certificate.js  certyfikat (canvas → PDF/PNG, bez bibliotek)

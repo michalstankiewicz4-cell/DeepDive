@@ -43,4 +43,9 @@ export const FORMULAS = {
   // astronomia
   hubble:     [{ f: 'v = H₀ · □', o: ['d', 't', 'c'] }],
   leavitt:    [{ f: 'jasność ∝ 1 / r<sup>□</sup>', o: ['2', '1', '3'] }],
+  // logika
+  demorgan:   [{ f: '¬(A ∨ B) = ¬A □ ¬B', o: ['∧', '∨', '→'] }],
+  church:     [{ f: '(λx. x + 1)(2) = □', o: ['3', '2', 'x'] }],
+  // literatura i SF
+  bradbury:   [{ f: 'C = (F − □) · 5/9', o: ['32', '100', '273'] }],
 };

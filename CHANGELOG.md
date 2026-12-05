@@ -3,6 +3,14 @@
 Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersje: [SemVer](https://semver.org/lang/pl/).
 Numer wersji trzymany jest w `js/version.js`.
 
+## [1.6.0] – 2026-12-05
+### Dodane
+- Dziedzina „Literatura i SF” (13 postaci): Shelley, Verne, Wells, Żuławski, Čapek, Asimov, Herbert, Bradbury, Lem, Clarke, Dick, Le Guin, Adams.
+- Logika uzupełniona o 7 postaci (Chryzyp, Ockham, De Morgan, Carroll, Peirce, Wittgenstein, Church): z 8 do 15.
+- Zadania i luki we wzorach dla nowych postaci; razem 116 postaci w 7 dziedzinach.
+### Zmienione
+- Teksty, SEO i miniatura z siedmioma dziedzinami.
+
 ## [1.5.0] – 2026-12-05
 ### Dodane
 - Trzy nowe dziedziny: chemia (12 uczonych), informatyka (12) i astronomia (13); razem 96 uczonych.

@@ -1,4 +1,4 @@
-// Baza uczonych. f: 'm' matematyka, 'f' fizyka, 'l' logika, 'c' chemia, 'i' informatyka, 'a' astronomia.
+// Baza uczonych. f: 'm' matematyka, 'f' fizyka, 'l' logika, 'c' chemia, 'i' informatyka, 'a' astronomia, 's' literatura i SF.
 // y: [narodziny, śmierć] (ujemne = p.n.e.), a: lata przybliżone.
 // e: symbol na medalionie, d: odkrycia, q: pytania samooceny (bez nazwisk).
 // Przyszłe poziomy trudności: dodaj pole `calc: [{ text, answer, options }]`.
@@ -6,6 +6,8 @@
 import CHEMIA from './fields/chemia.js';
 import INFORMATYKA from './fields/informatyka.js';
 import ASTRONOMIA from './fields/astronomia.js';
+import LOGIKA from './fields/logika.js';
+import LITERATURA from './fields/literatura.js';
 
 const BASE = [
   { id: 'tales', n: 'Tales z Miletu', y: [-624, -546], a: 1, f: 'm', e: '∠90°',
@@ -335,7 +337,7 @@ const BASE = [
         'Czy rozumiesz argumenty za tym, że Wszechświat miał początek?'] },
 ];
 
-export const SCIENTISTS = [...BASE, ...CHEMIA, ...INFORMATYKA, ...ASTRONOMIA];
+export const SCIENTISTS = [...BASE, ...LOGIKA, ...CHEMIA, ...INFORMATYKA, ...ASTRONOMIA, ...LITERATURA];
 
 export const FIELDS = {
   m: { name: 'Matematyka', color: '#e8b04b' },
@@ -344,6 +346,7 @@ export const FIELDS = {
   c: { name: 'Chemia', color: '#5fd38a' },
   i: { name: 'Informatyka', color: '#ef7d63' },
   a: { name: 'Astronomia', color: '#f27fb8' },
+  s: { name: 'Literatura i SF', color: '#4fd1c5' },
 };
 
 export const byId = Object.fromEntries(SCIENTISTS.map(s => [s.id, s]));
