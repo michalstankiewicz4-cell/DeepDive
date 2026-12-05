@@ -1,4 +1,4 @@
-// Baza uczonych. f: 'm' matematyka, 'f' fizyka, 'l' logika, 'c' chemia, 'i' informatyka, 'a' astronomia, 's' literatura i SF.
+// Baza uczonych. f: 'm' matematyka, 'f' fizyka, 'l' logika, 'c' chemia, 'i' informatyka, 'a' astronomia, 's' literatura i SF, 'o' optyka.
 // y: [narodziny, śmierć] (ujemne = p.n.e.), a: lata przybliżone.
 // e: symbol na medalionie, d: odkrycia, q: pytania samooceny (bez nazwisk).
 // Przyszłe poziomy trudności: dodaj pole `calc: [{ text, answer, options }]`.
@@ -8,6 +8,9 @@ import INFORMATYKA from './fields/informatyka.js';
 import ASTRONOMIA from './fields/astronomia.js';
 import LOGIKA from './fields/logika.js';
 import LITERATURA from './fields/literatura.js';
+import MATEMATYKA from './fields/matematyka.js';
+import FIZYKA from './fields/fizyka.js';
+import OPTYKA from './fields/optyka.js';
 
 const BASE = [
   { id: 'tales', n: 'Tales z Miletu', y: [-624, -546], a: 1, f: 'm', e: '∠90°',
@@ -95,7 +98,7 @@ const BASE = [
     q: ['Czy potrafisz zbudować trójkąt liczb, w którym każda liczba jest sumą dwóch nad nią?',
         'Czy rozumiesz, dlaczego ciśnienie w cieczy rozchodzi się równo we wszystkich kierunkach?',
         'Czy potrafisz policzyć, na ile sposobów można wybrać 3 osoby z 10?'] },
-  { id: 'huygens', n: 'Christiaan Huygens', y: [1629, 1695], f: 'f', e: 'λ',
+  { id: 'huygens', n: 'Christiaan Huygens', y: [1629, 1695], f: 'o', e: 'λ',
     d: 'Falowa teoria światła, zegar wahadłowy, siła odśrodkowa, pierścienie Saturna.',
     q: ['Czy rozumiesz, że światło można opisać jako falę?',
         'Czy potrafisz wyjaśnić, jak działa zegar wahadłowy?',
@@ -337,11 +340,12 @@ const BASE = [
         'Czy rozumiesz argumenty za tym, że Wszechświat miał początek?'] },
 ];
 
-export const SCIENTISTS = [...BASE, ...LOGIKA, ...CHEMIA, ...INFORMATYKA, ...ASTRONOMIA, ...LITERATURA];
+export const SCIENTISTS = [...BASE, ...MATEMATYKA, ...FIZYKA, ...OPTYKA, ...LOGIKA, ...CHEMIA, ...INFORMATYKA, ...ASTRONOMIA, ...LITERATURA];
 
 export const FIELDS = {
   m: { name: 'Matematyka', color: '#e8b04b' },
   f: { name: 'Fizyka', color: '#5fb3e8' },
+  o: { name: 'Optyka', color: '#f2e15c' },
   l: { name: 'Logika', color: '#c27be8' },
   c: { name: 'Chemia', color: '#5fd38a' },
   i: { name: 'Informatyka', color: '#ef7d63' },

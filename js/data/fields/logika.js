@@ -35,4 +35,9 @@ export default [
     q: ['Czy rozumiesz, że funkcja może przyjmować inne funkcje jako argumenty?',
         'Czy rozumiesz tezę, że wszystko, co da się obliczyć, policzy bardzo prosta maszyna?',
         'Czy rozumiesz, dlaczego nie istnieje uniwersalna metoda rozstrzygania każdego zdania logiki?'] },
+  { id: 'ibnsina', w: 'Awicenna', n: 'Awicenna (Ibn Sina)', y: [980, 1037], f: 'l', e: '∵',
+    d: 'Logika i filozofia, rozwinięcie logiki modalnej i czasowej; także „Kanon medycyny”.',
+    q: ['Czy rozumiesz różnicę między tym, co jest możliwe, a tym, co konieczne?',
+        'Czy potrafisz uwzględnić czas w rozumowaniu, np. „zawsze”, „czasem”, „nigdy”?',
+        'Czy rozumiesz eksperyment myślowy, w którym człowiek zawieszony w próżni wie, że istnieje?'] },
 ];

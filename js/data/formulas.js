@@ -48,4 +48,11 @@ export const FORMULAS = {
   church:     [{ f: '(λx. x + 1)(2) = □', o: ['3', '2', 'x'] }],
   // literatura i SF
   bradbury:   [{ f: 'C = (F − □) · 5/9', o: ['32', '100', '273'] }],
+  // średniowiecze i optyka
+  zuchongzhi:  [{ f: 'π ≈ 355 / □', o: ['113', '100', '71'] }],
+  brahmagupta: [{ f: 'a + 0 = □', o: ['a', '0', '∞'] }],
+  oresme:      [{ f: 's = ½ · v · □', o: ['t', 'v', 's'] }],
+  grosseteste: [{ f: 'kąt padania □ kąt odbicia', o: ['=', '>', '<'] }],
+  snell:       [{ f: 'n₁ · sin α = n₂ · sin □', o: ['β', 'α', 'n₁'] }],
+  young:       [{ f: 'Δx = λ · L / □', o: ['d', 'λ', 'L'] }],
 };

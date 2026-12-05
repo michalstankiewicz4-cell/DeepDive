@@ -3,6 +3,12 @@
 Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersje: [SemVer](https://semver.org/lang/pl/).
 Numer wersji trzymany jest w `js/version.js`.
 
+## [1.8.0] – 2026-12-05
+### Dodane
+- Dziedzina „Optyka” (13 postaci): Ibn al-Hajsam, Grosseteste, Witelon, Snellius, Leeuwenhoek, Young, Fraunhofer, Fresnel, Foucault, Abbe, Gabor, Maiman; Huygens przeniesiony z fizyki.
+- Wypełniona luka 400–1500 i mniej europocentryczna baza: Hypatia, Zu Chongzhi, Aryabhata, Brahmagupta, al-Battani, Awicenna, al-Biruni, Shen Kuo, Omar Chajjam, Bhaskara II, at-Tusi, Burydan, Oresme, Ulugh Beg.
+- Zadania, luki we wzorach i tłumaczenia EN dla nowych postaci; razem 142 postaci w 8 dziedzinach.
+
 ## [1.7.1] – 2026-12-05
 ### Poprawione
 - Linki do Wikipedii: pole `w` z lepszą frazą tam, gdzie nazwa nie jest tytułem artykułu lub trafiała na stronę ujednoznaczniającą (PL: 8 postaci, EN: 12).

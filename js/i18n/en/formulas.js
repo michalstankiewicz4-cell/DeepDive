@@ -6,5 +6,6 @@ export default {
   shannon:    [{ f: 'number of bits = log<sub>□</sub> N' }],
   codd:       [{ f: 'SELECT * □ scientists' }],
   euler:      [null, { f: 'V − E + F = □' }],
+  grosseteste: [{ f: 'angle of incidence □ angle of reflection' }],
   leavitt:    [{ f: 'brightness ∝ 1 / r<sup>□</sup>' }],
 };
