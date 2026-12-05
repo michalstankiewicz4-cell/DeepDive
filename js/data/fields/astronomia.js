@@ -1,6 +1,6 @@
 // Astronomia (f: 'a'). Kopernik i Kepler są w scientists.js.
 export default [
-  { id: 'hipparch', n: 'Hipparch', y: [-190, -120], a: 1, f: 'a', e: '★ 1–6',
+  { id: 'hipparch', w: 'Hipparch astronom', n: 'Hipparch', y: [-190, -120], a: 1, f: 'a', e: '★ 1–6',
     d: 'Katalog gwiazd, skala jasności gwiazd, odkrycie precesji osi Ziemi.',
     q: ['Czy rozumiesz, że jasność gwiazd można opisać skalą liczbową?',
         'Czy rozumiesz, że oś Ziemi powoli zatacza koło na niebie?',

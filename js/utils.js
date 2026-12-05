@@ -36,7 +36,8 @@ export function shuffle(arr) {
   return a;
 }
 
-export const wikiUrl = s => `https://${LANG}.wikipedia.org/w/index.php?search=${encodeURIComponent(s.n)}`;
+// Wyszukiwarka Wikipedii otwiera artykuł, gdy tytuł pasuje; inaczej pokazuje wyniki. s.w = lepsza fraza niż nazwa.
+export const wikiUrl = s => `https://${LANG}.wikipedia.org/w/index.php?search=${encodeURIComponent(s.w || s.n)}`;
 
 export function era(year) {
   if (year < 500) return t('eraAncient');

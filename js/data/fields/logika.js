@@ -1,6 +1,6 @@
 // Logika (f: 'l'), uzupełnienie. Arystoteles, Zenon, Boole, Frege, Russell, Łukasiewicz, Tarski i Gödel są w scientists.js.
 export default [
-  { id: 'chryzyp', n: 'Chryzyp z Soloi', y: [-279, -206], a: 1, f: 'l', e: 'p → q',
+  { id: 'chryzyp', w: 'Chryzyp stoik', n: 'Chryzyp z Soloi', y: [-279, -206], a: 1, f: 'l', e: 'p → q',
     d: 'Logika stoicka: logika zdań, implikacja, schematy wnioskowania.',
     q: ['Czy rozumiesz, kiedy zdanie „jeśli p, to q” jest fałszywe?',
         'Czy potrafisz rozpoznać wnioskowanie „jeśli p, to q; p; zatem q”?',
@@ -20,7 +20,7 @@ export default [
     q: ['Czy lubisz łamigłówki, w których z kilku dziwnych przesłanek trzeba wyciągnąć wniosek?',
         'Czy rozumiesz, że wniosek może być logicznie poprawny, choć przesłanki są absurdalne?',
         'Czy zauważasz różnicę między „mówię, co myślę” a „myślę, co mówię”?'] },
-  { id: 'peirce', n: 'Charles S. Peirce', y: [1839, 1914], f: 'l', e: 'NOR',
+  { id: 'peirce', w: 'Charles Sanders Peirce', n: 'Charles S. Peirce', y: [1839, 1914], f: 'l', e: 'NOR',
     d: 'Abdukcja, logika relacji, odkrycie, że jedno działanie (NOR) wystarcza do zbudowania całej logiki.',
     q: ['Czy rozumiesz, że z jednego rodzaju bramki logicznej można zbudować wszystkie inne?',
         'Czy rozumiesz rozumowanie „do najlepszego wyjaśnienia”, jakie stosuje detektyw?',

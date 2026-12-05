@@ -3,6 +3,10 @@
 Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersje: [SemVer](https://semver.org/lang/pl/).
 Numer wersji trzymany jest w `js/version.js`.
 
+## [1.7.1] – 2026-12-05
+### Poprawione
+- Linki do Wikipedii: pole `w` z lepszą frazą tam, gdzie nazwa nie jest tytułem artykułu lub trafiała na stronę ujednoznaczniającą (PL: 8 postaci, EN: 12).
+
 ## [1.7.0] – 2026-12-05
 ### Dodane
 - Wersja angielska całego quizu: interfejs, 116 postaci, pytania, zadania, wzory, certyfikat (`js/i18n/`).

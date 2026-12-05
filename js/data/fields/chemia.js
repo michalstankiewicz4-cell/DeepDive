@@ -35,7 +35,7 @@ export default [
     q: ['Czy rozumiesz, że cząsteczka może mieć „lustrzane odbicie” o innych właściwościach?',
         'Czy potrafisz wyjaśnić, dlaczego podgrzanie mleka przedłuża jego trwałość?',
         'Czy rozumiesz, dlaczego w zamkniętym słoiku bulionu nic samo nie wyrasta?'] },
-  { id: 'kekule', n: 'August Kekulé', y: [1829, 1896], f: 'c', e: '⬡',
+  { id: 'kekule', w: 'August Kekulé chemik', n: 'August Kekulé', y: [1829, 1896], f: 'c', e: '⬡',
     d: 'Czterowartościowość węgla, pierścieniowa budowa benzenu.',
     q: ['Czy rozumiesz, że atomy w cząsteczce mogą łączyć się w pierścień?',
         'Czy potrafisz narysować wzór strukturalny prostej cząsteczki?',

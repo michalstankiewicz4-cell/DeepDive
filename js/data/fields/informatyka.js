@@ -20,7 +20,7 @@ export default [
     q: ['Czy rozumiesz, czym jest język programowania wysokiego poziomu?',
         'Czy potrafisz opisać składnię prostego języka za pomocą reguł gramatyki?',
         'Czy rozumiesz, po co tłumaczy się wzory matematyczne na instrukcje maszynowe?'] },
-  { id: 'mccarthy', n: 'John McCarthy', y: [1927, 2011], f: 'i', e: '(λ)',
+  { id: 'mccarthy', w: 'John McCarthy informatyk', n: 'John McCarthy', y: [1927, 2011], f: 'i', e: '(λ)',
     d: 'Termin „sztuczna inteligencja”, język Lisp, automatyczne odśmiecanie pamięci.',
     q: ['Czy rozumiesz rekurencję, czyli funkcję, która wywołuje samą siebie?',
         'Czy potrafisz wyjaśnić, czym jest sztuczna inteligencja?',

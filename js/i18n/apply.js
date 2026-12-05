@@ -11,7 +11,7 @@ import EN_FORM from './en/formulas.js';
 for (const [k, name] of Object.entries(FIELD_NAMES[LANG])) if (FIELDS[k]) FIELDS[k].name = name;
 
 if (LANG === 'en') {
-  for (const s of SCIENTISTS) Object.assign(s, EN_SCI[s.id] || {});
+  for (const s of SCIENTISTS) { delete s.w; Object.assign(s, EN_SCI[s.id] || {}); }
   for (const [id, c] of Object.entries(EN_CALC)) if (CALC[id]) CALC[id] = c;
   for (const [id, list] of Object.entries(EN_FORM)) {
     list.forEach((o, i) => { if (o && FORMULAS[id]?.[i]) FORMULAS[id][i] = { ...FORMULAS[id][i], ...o }; });
