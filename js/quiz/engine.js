@@ -1,6 +1,6 @@
 // Silnik quizu: buduje pulę pytań i zbiera odpowiedzi.
 // Każde pytanie ma `type`, żeby łatwo dodać kolejne poziomy (np. 'calc' z prostymi obliczeniami).
-import { SCIENTISTS } from '../data/scientists.js';
+import { SCIENTISTS, questionField, fieldsOf } from '../data/scientists.js';
 import { CALC } from '../data/calc.js';
 import { FORMULAS } from '../data/formulas.js';
 import { shuffle } from '../utils.js';
@@ -23,11 +23,28 @@ export const CALC_LETTERS = ['a', 'b', 'c'];
 export const DONT_KNOW = { key: 'd', label: t('dontKnow') };
 
 // Pula zadań uczonego: zadanie tekstowe + warianty „uzupełnij wzór”.
-function taskPool(sid) {
+// Zadanie może mieć własną dziedzinę (pole f), domyślnie dziedzinę główną uczonego.
+function taskPool(s) {
   const pool = [];
-  if (CALC[sid]) pool.push({ text: CALC[sid].t, o: CALC[sid].o });
-  for (const f of FORMULAS[sid] || []) pool.push({ text: t('fillFormula'), formula: f.f, o: f.o });
+  const c = CALC[s.id];
+  if (c) pool.push({ text: c.t, o: c.o, f: c.f || s.f });
+  for (const x of FORMULAS[s.id] || []) pool.push({ text: t('fillFormula'), formula: x.f, o: x.o, f: x.fd || s.f });
   return pool;
+}
+
+// Pytania uczonego z wybranych dziedzin (każde pytanie ma swoją dziedzinę).
+function selfQuestions(s, fields) {
+  return s.q.map((text, i) => ({ sid: s.id, text, idx: i, type: 'self', f: questionField(s, i) }))
+    .filter(q => !fields || fields.includes(q.f));
+}
+
+const inFields = (s, fields) => !fields || fieldsOf(s).some(f => fields.includes(f));
+
+// Ile pytań da dany poziom przy wybranych dziedzinach (do podglądu na starcie).
+export function countQuestions(levelKey, fields) {
+  const { perScientist } = LEVELS[levelKey];
+  return SCIENTISTS.filter(s => inFields(s, fields))
+    .reduce((n, s) => n + Math.min(perScientist, selfQuestions(s, fields).length), 0);
 }
 
 // Tryb z obliczeniami nie wydłuża quizu: zadanie zastępuje jedno pytanie uczonego.
@@ -35,20 +52,21 @@ function taskPool(sid) {
 export function buildQuestions(levelKey, withCalc = false, fields = null) {
   const { perScientist } = LEVELS[levelKey];
   const pool = [];
-  for (const s of SCIENTISTS.filter(x => !fields || fields.includes(x.f))) {
-    const qs = shuffle(s.q.map((text, i) => ({ sid: s.id, text, idx: i, type: 'self' }))).slice(0, perScientist);
-    const tasks = withCalc ? taskPool(s.id) : [];
-    if (tasks.length && (perScientist > 1 || Math.random() < 0.5)) {
-      const t = tasks[Math.floor(Math.random() * tasks.length)];
-      const options = shuffle(t.o);
-      qs[qs.length - 1] = { sid: s.id, type: 'calc', text: t.text, formula: t.formula, options, correct: options.indexOf(t.o[0]) };
+  for (const s of SCIENTISTS.filter(x => inFields(x, fields))) {
+    const qs = shuffle(selfQuestions(s, fields)).slice(0, perScientist);
+    if (!qs.length) continue;
+    const tasks = withCalc ? taskPool(s).filter(x => !fields || fields.includes(x.f)) : [];
+    if (tasks.length && (qs.length > 1 || Math.random() < 0.5)) {
+      const x = tasks[Math.floor(Math.random() * tasks.length)];
+      const options = shuffle(x.o);
+      qs[qs.length - 1] = { sid: s.id, type: 'calc', f: x.f, text: x.text, formula: x.formula, options, correct: options.indexOf(x.o[0]) };
     }
     pool.push(...qs);
   }
   return shuffle(pool);
 }
 
-export const calcCount = () => SCIENTISTS.reduce((n, s) => n + taskPool(s.id).length, 0);
+export const calcCount = () => SCIENTISTS.reduce((n, s) => n + taskPool(s).length, 0);
 
 export class Quiz {
   constructor(levelKey, withCalc = false, fields = null) {

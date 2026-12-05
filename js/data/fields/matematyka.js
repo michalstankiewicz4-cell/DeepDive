@@ -1,6 +1,6 @@
 // Matematyka (f: 'm'), uzupełnienie: starożytność późna i średniowiecze poza Europą. Reszta w scientists.js.
 export default [
-  { id: 'hypatia', w: 'Hypatia', n: 'Hypatia z Aleksandrii', y: [360, 415], a: 1, f: 'm', e: '◠',
+  { id: 'hypatia', qf: ['m', 'm', 'a'], w: 'Hypatia', n: 'Hypatia z Aleksandrii', y: [360, 415], a: 1, f: 'm', e: '◠',
     d: 'Matematyczka i astronomka: komentarze do dzieł o stożkowych i arytmetyce, nauczanie w Aleksandrii.',
     q: ['Czy rozumiesz, że przecinając stożek płaszczyzną, można dostać okrąg, elipsę, parabolę albo hiperbolę?',
         'Czy potrafisz wytłumaczyć komuś trudne zagadnienie matematyczne krok po kroku?',
@@ -15,7 +15,7 @@ export default [
     q: ['Czy rozumiesz, dlaczego zero jest pełnoprawną liczbą, a nie tylko „niczym”?',
         'Czy potrafisz wyjaśnić, dlaczego minus razy minus daje plus?',
         'Czy rozumiesz, dlaczego przez zero nie wolno dzielić?'] },
-  { id: 'chajjam', n: 'Omar Chajjam', y: [1048, 1131], f: 'm', e: 'x³',
+  { id: 'chajjam', qf: ['m', 'a', 'm'], n: 'Omar Chajjam', y: [1048, 1131], f: 'm', e: 'x³',
     d: 'Geometryczne rozwiązywanie równań trzeciego stopnia, reforma kalendarza; także poeta.',
     q: ['Czy rozumiesz, że rozwiązanie równania można znaleźć jako punkt przecięcia dwóch krzywych?',
         'Czy potrafisz wyjaśnić, dlaczego kalendarz potrzebuje lat przestępnych?',
@@ -25,7 +25,7 @@ export default [
     q: ['Czy rozumiesz ideę „chwilowej” prędkości zmian funkcji?',
         'Czy potrafisz rozwiązać zadanie tekstowe ułożone w formie zagadki?',
         'Czy rozumiesz, że niektóre równania mają nieskończenie wiele rozwiązań całkowitych?'] },
-  { id: 'oresme', n: 'Mikołaj z Oresme', y: [1320, 1382], a: 1, f: 'm', e: 'f(t)',
+  { id: 'oresme', qf: ['m', 'f', 'm'], n: 'Mikołaj z Oresme', y: [1320, 1382], a: 1, f: 'm', e: 'f(t)',
     d: 'Przedstawianie zależności na wykresach, twierdzenie o średniej prędkości, rozbieżność szeregu harmonicznego.',
     q: ['Czy potrafisz przedstawić zmianę prędkości w czasie na wykresie?',
         'Czy rozumiesz, że droga to pole pod wykresem prędkości?',

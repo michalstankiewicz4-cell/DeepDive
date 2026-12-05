@@ -150,4 +150,12 @@ export const CALC = {
   biruni:      { t: 'Obwód Ziemi to ok. 40 000 km. Ile mniej więcej wynosi jej promień? (r = obwód / 2π)', o: ['ok. 6400 km', 'ok. 12 700 km', 'ok. 20 000 km'] },
   tusi:        { t: 'Ile wynosi suma kątów czworokąta na płaszczyźnie?', o: ['360°', '180°', '540°'] },
   ulugbeg:     { t: 'Ile minut ma doba?', o: ['1440', '1000', '3600'] },
+  // filozofia
+  sokrates:    { t: 'Ktoś twierdzi: „odwaga to brak strachu”. Który przykład najlepiej podważa tę definicję?', o: ['strażak, który się boi, a mimo to wchodzi w ogień', 'lew, który niczego się nie boi', 'tchórz, który ucieka'] },
+  platon:      { t: 'Ile jest wielościanów foremnych (brył platońskich)?', o: ['5', '4', '6'] },
+  bacon:       { t: 'Widziałeś 1000 białych łabędzi. Czy to dowodzi, że wszystkie łabędzie są białe?', o: ['nie, to tylko uogólnienie z obserwacji', 'tak', 'tak, jeśli były z różnych krajów'] },
+  hume:        { t: 'Za każdym razem, gdy pieje kogut, wschodzi słońce. Co z tego wynika?', o: ['samo współwystępowanie nie dowodzi przyczyny', 'kogut powoduje wschód słońca', 'kogut przewiduje przyszłość'] },
+  kant:        { t: 'Zdanie „każdy kawaler jest nieżonaty” jest prawdziwe…', o: ['z samej definicji słów', 'dzięki badaniom statystycznym', 'tylko w niektórych krajach'] },
+  popper:      { t: 'Która hipoteza jest naukowa w sensie falsyfikowalności?', o: ['wszystkie łabędzie są białe', 'istnieje niewidzialny smok, którego nie da się wykryć', 'wszystko dzieje się z jakiegoś powodu'] },
+  kuhn:        { t: 'Przejście od modelu geocentrycznego do heliocentrycznego to przykład…', o: ['zmiany paradygmatu', 'nauki normalnej', 'błędu pomiaru'] },
 };

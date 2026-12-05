@@ -5,15 +5,15 @@ background:radial-gradient(ellipse at 20% 0%,#2a3160 0%,#0d0f1a 65%)}
 .over{letter-spacing:.25em;text-transform:uppercase;color:#e8b04b;font-size:22px;margin-bottom:18px}
 h1{font-family:Georgia,serif;font-weight:normal;font-size:84px;line-height:1.02;margin:0 0 24px;max-width:700px}
 p{font-size:28px;color:#c9c3b2;margin:0;max-width:640px;line-height:1.35}
-.tags{display:flex;gap:12px;margin-top:30px}
-.tag{border:2px solid var(--c);color:var(--c);border-radius:99px;padding:6px 18px;font-size:22px}
+.tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px;max-width:640px}
+.tag{border:2px solid var(--c);color:var(--c);border-radius:99px;padding:5px 15px;font-size:20px}
 #medals{position:absolute;right:40px;top:40px;width:430px;height:550px}
 #medals svg{position:absolute}
 </style></head><body>
 <div class="wrap"><div class="over">Quiz · phrenological algorithm</div>
 <h1>Who were you in a past life?</h1>
 <p>Answer a few questions and find out which great scientist you were.</p>
-<div class="tags"><span class="tag" style="--c:#e8b04b">Maths</span><span class="tag" style="--c:#5fb3e8">Physics</span><span class="tag" style="--c:#f2e15c">Optics</span><span class="tag" style="--c:#c27be8">Logic</span></div><div class="tags" style="margin-top:12px"><span class="tag" style="--c:#5fd38a">Chemistry</span><span class="tag" style="--c:#ef7d63">Computing</span><span class="tag" style="--c:#f27fb8">Astronomy</span><span class="tag" style="--c:#4fd1c5">SF</span></div></div>
+<div class="tags"><span class="tag" style="--c:#e8b04b">Maths</span><span class="tag" style="--c:#5fb3e8">Physics</span><span class="tag" style="--c:#f2e15c">Optics</span><span class="tag" style="--c:#c27be8">Logic</span><span class="tag" style="--c:#d8c3a5">Philosophy</span><span class="tag" style="--c:#5fd38a">Chemistry</span><span class="tag" style="--c:#ef7d63">Computing</span><span class="tag" style="--c:#f27fb8">Astronomy</span><span class="tag" style="--c:#4fd1c5">SF</span></div></div>
 <div id="medals"></div>
 <script type="module">
 import { byId } from '../js/data/scientists.js';

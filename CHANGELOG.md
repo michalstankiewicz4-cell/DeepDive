@@ -3,6 +3,16 @@
 Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersje: [SemVer](https://semver.org/lang/pl/).
 Numer wersji trzymany jest w `js/version.js`.
 
+## [1.9.0] – 2026-12-05
+### Dodane
+- Uczeni w kilku dziedzinach: każde pytanie może należeć do innej dziedziny (pole `qf`), np. u Newtona pryzmat to optyka, a ruch Księżyca fizyka. 44 postaci ma przypisane dziedziny dodatkowe.
+- Procenty w dziedzinach liczone po pytaniach, a nie po uczonych; wybór dziedzin daje tylko pytania z tych dziedzin.
+- Karty pokazują wszystkie dziedziny uczonego (dodatkowe przerywaną ramką); podświetlanie dziedziny obejmuje dziedziny dodatkowe.
+- Dziedzina „Filozofia” (filozofia nauki): Sokrates, Platon, Bacon, Hume, Kant, Popper, Kuhn; filozofia jako dziedzina dodatkowa m.in. u Arystotelesa, Kartezjusza, Ockhama, Awicenny, Russella i Wittgensteina.
+- Razem 149 postaci w 9 dziedzinach.
+### Zmienione
+- Pytania Kartezjusza (dodane „myślę, więc jestem”) i Newtona (dodany pryzmat) w obu językach.
+
 ## [1.8.0] – 2026-12-05
 ### Dodane
 - Dziedzina „Optyka” (13 postaci): Ibn al-Hajsam, Grosseteste, Witelon, Snellius, Leeuwenhoek, Young, Fraunhofer, Fresnel, Foucault, Abbe, Gabor, Maiman; Huygens przeniesiony z fizyki.

@@ -225,3 +225,6 @@ footer a:hover { color: var(--gold); }
   border-radius: 10px; padding: 8px 14px; font-size: 14px; word-break: break-all; animation: fade .2s ease; }
 .toast[hidden] { display: none; }
 .shared .winner { margin-top: 18px; }
+
+/* dziedziny dodatkowe */
+.tag.minor { opacity: .75; border-style: dashed; }

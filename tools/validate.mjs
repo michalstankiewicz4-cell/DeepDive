@@ -24,6 +24,10 @@ for (const s of SCIENTISTS) {
   if (!s.e?.trim()) err(w, 'brak symbolu na medalion');
   if (!Array.isArray(s.y) || s.y.length !== 2 || !s.y.every(Number.isFinite) || s.y[0] >= s.y[1]) err(w, 'złe lata życia');
   if (!uniq3(s.q)) err(w, 'potrzebne 3 różne pytania');
+  if (s.qf !== undefined) {
+    if (!Array.isArray(s.qf) || s.qf.length !== 3) err(w, 'qf musi mieć 3 dziedziny (po jednej na pytanie)');
+    else s.qf.forEach(f => { if (!FIELDS[f]) err(w, `qf: nieznana dziedzina „${f}”`); });
+  }
   const en = EN_SCI[s.id];
   if (!en) err(w, 'brak tłumaczenia EN');
   else {

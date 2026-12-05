@@ -1,6 +1,6 @@
 // Ekrany aplikacji: start, quiz, analiza, wynik, udostępniony wynik, panteon.
-import { SCIENTISTS, FIELDS, byId } from '../data/scientists.js';
-import { Quiz, ANSWERS, LEVELS, CALC_LETTERS, DONT_KNOW, calcCount } from '../quiz/engine.js';
+import { SCIENTISTS, FIELDS, byId, fieldsOf } from '../data/scientists.js';
+import { Quiz, ANSWERS, LEVELS, CALC_LETTERS, DONT_KNOW, calcCount, countQuestions } from '../quiz/engine.js';
 import { score } from '../quiz/scoring.js';
 import { renderTimeline } from './timeline.js';
 import { cardHtml } from './card.js';
@@ -32,7 +32,7 @@ const winnerBlock = (w, pct) => `<div class="winner">
     <div>
       <h1>${w.n}</h1>
       <div class="meta"><span class="years">${formatYears(w)}</span>
-        <span class="tag" style="--c:${FIELDS[w.f].color}">${FIELDS[w.f].name}</span>
+        ${fieldsOf(w).map((f, i) => `<span class="tag${i ? ' minor' : ''}" style="--c:${FIELDS[f].color}">${FIELDS[f].name}</span>`).join('')}
         ${pct != null ? `<span class="pct">${t('match', { p: pct })}</span>` : ''}</div>
       <p>${w.d}</p>
       <p class="muted">${t('soulEra', { era: era(w.y[0]) })}</p>
@@ -43,7 +43,7 @@ const winnerBlock = (w, pct) => `<div class="winner">
 export function showStart() {
   setKeys(null);
   clearHash();
-  const counts = Object.fromEntries(Object.keys(FIELDS).map(k => [k, SCIENTISTS.filter(s => s.f === k).length]));
+  const counts = Object.fromEntries(Object.keys(FIELDS).map(k => [k, SCIENTISTS.filter(s => fieldsOf(s).includes(k)).length]));
   app.innerHTML = `<section class="screen start">
     <h1>${t('title')}</h1>
     <p class="lead">${t('intro1')}</p>
@@ -60,15 +60,13 @@ export function showStart() {
       <span>${t('calcLabel', { n: calcCount() })}</span></label>
     <div class="levels">${Object.entries(LEVELS).map(([k, l]) =>
       `<button class="level" data-level="${k}"><b>${l.name}</b>
-        <span>${l.desc} · <span class="qcount" data-per="${l.perScientist}"></span> ${t('questions')}</span></button>`).join('')}</div>
+        <span>${l.desc} · <span class="qcount" data-level="${k}"></span> ${t('questions')}</span></button>`).join('')}</div>
     <button class="link" id="go-pantheon">${t('seeAll', { n: SCIENTISTS.length })}</button>
   </section>`;
   const calcBox = app.querySelector('#with-calc');
   calcBox.onchange = () => { calcOn = calcBox.checked; };
-  const updateCounts = () => {
-    const n = SCIENTISTS.filter(s => chosenFields.includes(s.f)).length;
-    app.querySelectorAll('.qcount').forEach(c => c.textContent = n * +c.dataset.per);
-  };
+  const updateCounts = () => app.querySelectorAll('.qcount').forEach(c =>
+    c.textContent = countQuestions(c.dataset.level, chosenFields));
   app.querySelectorAll('.field-toggle').forEach(b => b.onclick = () => {
     const k = b.dataset.f, on = chosenFields.includes(k);
     if (on && chosenFields.length === 1) { b.classList.add('shake'); setTimeout(() => b.classList.remove('shake'), 400); return; }
@@ -251,14 +249,14 @@ export function showPantheon() {
     const root = app.querySelector('.pantheon');
     root.dataset.hl = f;
     app.querySelectorAll('.chip').forEach(c => c.classList.toggle('on', c.dataset.f === f));
-    app.querySelectorAll('#grid .card').forEach(c => c.classList.toggle('hl', f !== 'all' && c.dataset.field === f));
-    app.querySelectorAll('.tl-item').forEach(g => g.classList.toggle('hl', f !== 'all' && byId[g.dataset.id].f === f));
+    app.querySelectorAll('#grid .card').forEach(c => c.classList.toggle('hl', f !== 'all' && c.dataset.fields.split(' ').includes(f)));
+    app.querySelectorAll('.tl-item').forEach(g => g.classList.toggle('hl', f !== 'all' && fieldsOf(byId[g.dataset.id]).includes(f)));
   };
   app.querySelectorAll('.chip').forEach(ch => ch.onclick = () => pick(ch.dataset.f));
   app.querySelectorAll('#grid .card .tag').forEach(tag => {
     tag.classList.add('clickable');
     tag.title = t('highlightField');
-    tag.onclick = () => pick(tag.closest('.card').dataset.field);
+    tag.onclick = () => pick(tag.dataset.f);
   });
   window.scrollTo(0, 0);
 }

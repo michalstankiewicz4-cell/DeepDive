@@ -142,4 +142,11 @@ export default {
   biruni:      { t: 'The Earth’s circumference is about 40,000 km. Roughly what is its radius? (r = circumference / 2π)', o: ['about 6,400 km', 'about 12,700 km', 'about 20,000 km'] },
   tusi:        { t: 'What do the angles of a quadrilateral on a plane add up to?', o: ['360°', '180°', '540°'] },
   ulugbeg:     { t: 'How many minutes are in a day?', o: ['1440', '1000', '3600'] },
+  sokrates:    { t: 'Someone claims: “courage is the absence of fear”. Which example best undermines this definition?', o: ['a firefighter who is afraid yet walks into the fire', 'a lion that fears nothing', 'a coward who runs away'] },
+  platon:      { t: 'How many regular polyhedra (Platonic solids) are there?', o: ['5', '4', '6'] },
+  bacon:       { t: 'You have seen 1000 white swans. Does that prove all swans are white?', o: ['no, it’s only a generalisation from observations', 'yes', 'yes, if they came from different countries'] },
+  hume:        { t: 'Every time the rooster crows, the sun rises. What follows?', o: ['co-occurrence alone doesn’t prove a cause', 'the rooster makes the sun rise', 'the rooster predicts the future'] },
+  kant:        { t: 'The sentence “every bachelor is unmarried” is true…', o: ['by the definition of the words alone', 'thanks to statistical research', 'only in some countries'] },
+  popper:      { t: 'Which hypothesis is scientific in the sense of falsifiability?', o: ['all swans are white', 'there is an invisible dragon that can’t be detected', 'everything happens for a reason'] },
+  kuhn:        { t: 'The shift from the geocentric to the heliocentric model is an example of…', o: ['a paradigm shift', 'normal science', 'a measurement error'] },
 };

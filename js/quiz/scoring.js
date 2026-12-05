@@ -14,17 +14,21 @@ export function score(quiz) {
     .filter(s => per[s.id])
     .map(s => ({ s, pct: per[s.id].got / per[s.id].max, got: per[s.id].got, max: per[s.id].max }));
 
+  // Dziedziny liczone po pytaniach (pytanie Newtona o pryzmat liczy się do optyki).
+  const acc = {};
+  quiz.questions.forEach((q, i) => {
+    const a = quiz.answers[i];
+    if (a === null) return;
+    const r = (acc[q.f] ||= { got: 0, max: 0 });
+    r.got += a; r.max += 2;
+  });
   const fields = {};
-  for (const k of quiz.fields || Object.keys(FIELDS)) {
-    const rs = rows.filter(r => r.s.f === k);
-    const got = rs.reduce((t, r) => t + r.got, 0), max = rs.reduce((t, r) => t + r.max, 0);
-    fields[k] = max ? got / max : 0;
-  }
+  for (const k of quiz.fields || Object.keys(FIELDS)) if (acc[k]) fields[k] = acc[k].got / acc[k].max;
 
   // remis: więcej pytań, potem najmocniejsza dziedzina gracza, na końcu los (duchy są kapryśne)
   const tie = new Map(rows.map(r => [r, Math.random()]));
   const ranking = rows.sort((a, b) => b.pct - a.pct || b.max - a.max
-    || fields[b.s.f] - fields[a.s.f] || tie.get(a) - tie.get(b));
+    || (fields[b.s.f] ?? 0) - (fields[a.s.f] ?? 0) || tie.get(a) - tie.get(b));
 
   const pctById = Object.fromEntries(ranking.map(r => [r.s.id, r.pct]));
   const total = ranking.reduce((t, r) => t + r.got, 0) / Math.max(1, ranking.reduce((t, r) => t + r.max, 0));
