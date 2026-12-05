@@ -1,4 +1,4 @@
-// Baza uczonych. f: 'm' matematyka, 'f' fizyka, 'l' logika, 'c' chemia, 'i' informatyka, 'a' astronomia, 's' literatura i SF, 'o' optyka, 'p' filozofia.
+// Baza uczonych. f: 'm' matematyka, 'f' fizyka, 'l' logika, 'c' chemia, 'i' informatyka, 'a' astronomia, 's' literatura i SF, 'o' optyka, 'p' filozofia, 'b' biologia, 'd' medycyna.
 // y: [narodziny, śmierć] (ujemne = p.n.e.), a: lata przybliżone.
 // e: symbol na medalionie, d: odkrycia, q: pytania samooceny (bez nazwisk).
 // Przyszłe poziomy trudności: dodaj pole `calc: [{ text, answer, options }]`.
@@ -12,6 +12,8 @@ import MATEMATYKA from './fields/matematyka.js';
 import FIZYKA from './fields/fizyka.js';
 import OPTYKA from './fields/optyka.js';
 import FILOZOFIA from './fields/filozofia.js';
+import BIOLOGIA from './fields/biologia.js';
+import MEDYCYNA from './fields/medycyna.js';
 
 const BASE = [
   { id: 'tales', n: 'Tales z Miletu', y: [-624, -546], a: 1, f: 'm', e: '∠90°',
@@ -341,7 +343,7 @@ const BASE = [
         'Czy rozumiesz argumenty za tym, że Wszechświat miał początek?'] },
 ];
 
-export const SCIENTISTS = [...BASE, ...MATEMATYKA, ...FIZYKA, ...OPTYKA, ...LOGIKA, ...FILOZOFIA, ...CHEMIA, ...INFORMATYKA, ...ASTRONOMIA, ...LITERATURA];
+export const SCIENTISTS = [...BASE, ...MATEMATYKA, ...FIZYKA, ...OPTYKA, ...LOGIKA, ...FILOZOFIA, ...CHEMIA, ...BIOLOGIA, ...MEDYCYNA, ...INFORMATYKA, ...ASTRONOMIA, ...LITERATURA];
 
 export const FIELDS = {
   m: { name: 'Matematyka', color: '#e8b04b' },
@@ -350,6 +352,8 @@ export const FIELDS = {
   l: { name: 'Logika', color: '#c27be8' },
   p: { name: 'Filozofia', color: '#d8c3a5' },
   c: { name: 'Chemia', color: '#5fd38a' },
+  b: { name: 'Biologia', color: '#a8d65c' },
+  d: { name: 'Medycyna', color: '#e5534b' },
   i: { name: 'Informatyka', color: '#ef7d63' },
   a: { name: 'Astronomia', color: '#f27fb8' },
   s: { name: 'Literatura i SF', color: '#4fd1c5' },

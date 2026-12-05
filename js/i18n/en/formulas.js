@@ -7,5 +7,6 @@ export default {
   codd:       [{ f: 'SELECT * □ scientists' }],
   euler:      [null, { f: 'V − E + F = □' }],
   grosseteste: [{ f: 'angle of incidence □ angle of reflection' }],
+  harvey:     [{ f: 'cardiac output = stroke volume × □', o: ['heart rate', 'blood pressure', 'body mass'] }],
   leavitt:    [{ f: 'brightness ∝ 1 / r<sup>□</sup>' }],
 };

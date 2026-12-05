@@ -3,6 +3,13 @@
 Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersje: [SemVer](https://semver.org/lang/pl/).
 Numer wersji trzymany jest w `js/version.js`.
 
+## [1.10.0] – 2026-12-05
+### Dodane
+- Dziedzina „Biologia” (10 postaci): Hooke, Linneusz, Darwin, Mendel, Morgan, McClintock, Lorenz, Carson, Crick, Margulis.
+- Dziedzina „Medycyna” (12 postaci): Hipokrates, Galen, Paracelsus, Vesalius, Harvey, Jenner, Snow, Semmelweis, Nightingale, Koch, Fleming, Hirszfeld; Röntgen w fizyce z medycyną jako dziedziną dodatkową.
+- Biologia jako dziedzina dodatkowa u Pasteura, Franklin, Leeuwenhoeka, Younga, Wellsa i Herberta; medycyna u Awicenny (nowe pytanie o badanie leków).
+- Razem 172 postaci w 11 dziedzinach.
+
 ## [1.9.0] – 2026-12-05
 ### Dodane
 - Uczeni w kilku dziedzinach: każde pytanie może należeć do innej dziedziny (pole `qf`), np. u Newtona pryzmat to optyka, a ruch Księżyca fizyka. 44 postaci ma przypisane dziedziny dodatkowe.

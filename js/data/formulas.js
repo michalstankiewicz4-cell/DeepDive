@@ -55,4 +55,8 @@ export const FORMULAS = {
   grosseteste: [{ f: 'kąt padania □ kąt odbicia', o: ['=', '>', '<'] }],
   snell:       [{ f: 'n₁ · sin α = n₂ · sin □', o: ['β', 'α', 'n₁'] }],
   young:       [{ f: 'Δx = λ · L / □', o: ['d', 'λ', 'L'] }],
+  // biologia i medycyna
+  mendel:      [{ f: 'Aa × Aa → AA : Aa : aa = 1 : □ : 1', o: ['2', '3', '4'] }],
+  crick:       [{ f: 'A – T,  C – □', o: ['G', 'A', 'U'] }],
+  harvey:      [{ f: 'pojemność minutowa = objętość wyrzutowa × □', o: ['tętno', 'ciśnienie', 'masa ciała'] }],
 };

@@ -10,4 +10,9 @@ export default [
     q: ['Czy rozumiesz, dlaczego rzucony kamień leci dalej, choć ręka już go nie pcha?',
         'Czy rozumiesz, że cięższe ciało rozpędzone do tej samej prędkości trudniej zatrzymać?',
         'Czy potrafisz wyjaśnić, co w końcu zatrzymuje toczącą się kulę?'] },
+  { id: 'rontgen', w: 'Wilhelm Röntgen', n: 'Wilhelm Röntgen', y: [1845, 1923], f: 'f', qf: ['f', 'd', 'f'], e: 'X',
+    d: 'Odkrycie promieni X (1895) i pierwsze zdjęcie rentgenowskie; pierwsza Nagroda Nobla z fizyki.',
+    q: ['Czy rozumiesz, że istnieje niewidzialne promieniowanie, które przenika przez ciało?',
+        'Czy potrafisz wyjaśnić, dlaczego na zdjęciu rentgenowskim widać kości?',
+        'Czy rozumiesz, dlaczego promienie X mają krótszą falę niż światło widzialne?'] },
 ];
