@@ -3,6 +3,10 @@
 Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersje: [SemVer](https://semver.org/lang/pl/).
 Numer wersji trzymany jest w `js/version.js`.
 
+## [1.6.2] – 2026-12-05
+### Dodane
+- Stopka: telefon kontaktowy (klikalny na telefonach).
+
 ## [1.6.1] – 2026-12-05
 ### Dodane
 - Stopka: autorzy (Michał Stankiewicz i Claude Opus 5.5) i link do kodu na GitHubie.
