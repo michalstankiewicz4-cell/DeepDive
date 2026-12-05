@@ -112,7 +112,7 @@ function resumeBanner() {
   return `<div class="resume"><div><b>${t('resumeTitle')}</b>
       <span class="muted">${t('resumeInfo', { a: answeredIn(d), n: d.items.length, d: when })}</span></div>
     <div class="resume-actions"><button class="level cert-btn" id="resume"><b>${t('resume')}</b></button>
-      <button class="link" id="discard">${t('discard')}</button></div></div>`;
+      <button class="link" id="discard">${t('deleteSave')}</button></div></div>`;
 }
 
 function errorText(e) {
@@ -166,6 +166,7 @@ function showQuiz(quiz, startMsg = '') {
         <span class="save-btns">
           <button class="link" id="save">${t('saveLocal')}</button>
           <button class="link" id="export">${t('saveExport')}</button>
+          <button class="link" id="delsave" ${readLocal() ? '' : 'hidden'}>${t('deleteSave')}</button>
         </span>
         <button class="link" id="finish" ${quiz.answeredCount >= 10 ? '' : 'disabled'}
           title="${t('finishTitle')}">${t('finish')}</button>
@@ -177,7 +178,13 @@ function showQuiz(quiz, startMsg = '') {
     app.querySelector('#back').onclick = () => { if (!locked) { quiz.back(); render(); } };
     app.querySelector('#finish').onclick = () => showAnalysis(quiz);
     const qtoast = app.querySelector('#qtoast');
-    app.querySelector('#save').onclick = () => toast(qtoast, saveLocal(quiz) ? t('saved') : t('saveFailed'));
+    const delBtn = app.querySelector('#delsave');
+    app.querySelector('#save').onclick = () => {
+      const ok = saveLocal(quiz);
+      toast(qtoast, ok ? t('saved') : t('saveFailed'));
+      if (ok) delBtn.hidden = false;
+    };
+    delBtn.onclick = () => { clearLocal(); delBtn.hidden = true; toast(qtoast, t('saveDeleted')); };
     app.querySelector('#export').onclick = () => { exportFile(quiz); toast(qtoast, t('exported')); };
     if (pendingMsg) { toast(qtoast, pendingMsg); pendingMsg = ''; }
   };

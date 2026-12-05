@@ -246,3 +246,5 @@ footer a:hover { color: var(--gold); }
 .notice[hidden] { display: none; }
 .start-links { display: flex; gap: 24px; flex-wrap: wrap; }
 @media (max-width: 600px) { .qnav { flex-wrap: wrap; justify-content: center; } .save-btns { order: 3; width: 100%; justify-content: center; } }
+
+.save-btns .link[hidden] { display: none; }

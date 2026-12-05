@@ -3,6 +3,10 @@
 Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersje: [SemVer](https://semver.org/lang/pl/).
 Numer wersji trzymany jest w `js/version.js`.
 
+## [1.12.1] – 2026-12-05
+### Dodane
+- Przycisk „🗑 Usuń zapis” także w trakcie quizu (widoczny, gdy zapis istnieje).
+
 ## [1.12.0] – 2026-12-05
 ### Dodane
 - Zapis postępu na życzenie: „💾 Zapisz” (pamięć przeglądarki) i „⬇ Eksport” (plik JSON) w trakcie quizu; na starcie „Kontynuuj”, „Usuń zapis” i „⬆ Wczytaj postęp z pliku” (`js/quiz/save.js`).
