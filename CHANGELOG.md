@@ -3,6 +3,17 @@
 Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersje: [SemVer](https://semver.org/lang/pl/).
 Numer wersji trzymany jest w `js/version.js`.
 
+## [1.13.0] – 2026-12-05
+### Dodane
+- Cztery nowe dziedziny (razem 21) i 32 nowe postaci (razem 248):
+  - Meteorologia i klimat: Torricelli, Fahrenheit, Celsjusz, Beaufort, Coriolis, Bjerknes, Edward Lorenz, Keeling; dodatkowo Fourier, Arrhenius, Humboldt.
+  - Językoznawstwo: Panini, Grimm, Champollion, Sequoyah, Baudouin de Courtenay, Saussure, Zamenhof, Ventris; dodatkowo Young, al-Kindi, Spärck Jones.
+  - Psychologia: Wundt, William James, Pawłow, Ebbinghaus, Piaget, Skinner, Asch, Kahneman; dodatkowo Lorenz, Bacon.
+  - Ekonomia (z teorią gier): Smith, Malthus, Ricardo, Cournot, Pareto, Keynes, Kalecki, Ostrom; dodatkowo Nash, von Neumann, Kopernik, Kahneman.
+- Zadania i luki we wzorach dla nowych postaci (m.in. przeliczanie °F, kij i piłka, mnożnik Keynesa).
+### Zmienione
+- Nowe pytania: Arrhenius (CO₂ a klimat), Young (odczytywanie pism), Kopernik (prawo Kopernika–Greshama), PL i EN.
+
 ## [1.12.1] – 2026-12-05
 ### Dodane
 - Przycisk „🗑 Usuń zapis” także w trakcie quizu (widoczny, gdy zapis istnieje).

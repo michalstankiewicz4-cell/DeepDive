@@ -10,7 +10,7 @@ export default [
     q: ['Czy rozumiesz pomysł, że idealny trójkąt istnieje „gdzieś” poza każdym narysowanym trójkątem?',
         'Czy potrafisz wyjaśnić alegorię jaskini?',
         'Czy wiesz, dlaczego istnieje dokładnie pięć wielościanów foremnych?'] },
-  { id: 'bacon', n: 'Francis Bacon', y: [1561, 1626], f: 'p', e: 'idola',
+  { id: 'bacon', qf: ['p', 'p', 'y'], n: 'Francis Bacon', y: [1561, 1626], f: 'p', e: 'idola',
     d: 'Metoda indukcyjna i eksperymentalna, „wiedza to potęga”, krytyka złudzeń umysłu.',
     q: ['Czy rozumiesz, dlaczego wnioski trzeba opierać na wielu obserwacjach, a nie na autorytecie?',
         'Czy potrafisz zaplanować eksperyment, który coś rozstrzygnie?',

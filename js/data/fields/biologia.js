@@ -30,7 +30,7 @@ export default [
     q: ['Czy rozumiesz, że niektóre fragmenty DNA potrafią zmieniać swoje miejsce w genomie?',
         'Czy potrafisz wyjaśnić, skąd biorą się kolorowe plamki na kolbach kukurydzy?',
         'Czy rozumiesz, dlaczego ważne odkrycie może długo czekać na uznanie?'] },
-  { id: 'lorenz', n: 'Konrad Lorenz', y: [1903, 1989], f: 'b', e: '≫',
+  { id: 'lorenz', qf: ['b', 'y', 'b'], n: 'Konrad Lorenz', y: [1903, 1989], f: 'b', e: '≫',
     d: 'Etologia, czyli badanie zachowań zwierząt; zjawisko wdrukowania u gęsi.',
     q: ['Czy rozumiesz, dlaczego pisklęta idą za pierwszym ruchomym obiektem, który zobaczą?',
         'Czy potrafisz odróżnić zachowanie wrodzone od wyuczonego?',

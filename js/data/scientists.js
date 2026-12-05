@@ -1,5 +1,6 @@
 // Baza uczonych. f: 'm' matematyka, 'f' fizyka, 'l' logika, 'c' chemia, 'i' informatyka, 'a' astronomia, 's' literatura i SF, 'o' optyka, 'p' filozofia, 'b' biologia, 'd' medycyna,
-// 'k' kryptografia, 'g' nauki o Ziemi, 'e' inżynieria, 'r' kosmonautyka, 'u' muzyka i akustyka, 'n' elektromagnetyzm.
+// 'k' kryptografia, 'g' nauki o Ziemi, 'e' inżynieria, 'r' kosmonautyka, 'u' muzyka i akustyka, 'n' elektromagnetyzm,
+// 'w' meteorologia i klimat, 'j' językoznawstwo, 'y' psychologia, 'h' ekonomia.
 // y: [narodziny, śmierć] (ujemne = p.n.e.), a: lata przybliżone.
 // e: symbol na medalionie, d: odkrycia, q: pytania samooceny (bez nazwisk).
 // Przyszłe poziomy trudności: dodaj pole `calc: [{ text, answer, options }]`.
@@ -21,6 +22,10 @@ import INZYNIERIA from './fields/inzynieria.js';
 import KOSMONAUTYKA from './fields/kosmonautyka.js';
 import MUZYKA from './fields/muzyka.js';
 import ELEKTRYCZNOSC from './fields/elektrycznosc.js';
+import METEOROLOGIA from './fields/meteorologia.js';
+import JEZYKOZNAWSTWO from './fields/jezykoznawstwo.js';
+import PSYCHOLOGIA from './fields/psychologia.js';
+import EKONOMIA from './fields/ekonomia.js';
 
 const BASE = [
   { id: 'tales', n: 'Tales z Miletu', y: [-624, -546], a: 1, f: 'm', e: '∠90°',
@@ -73,11 +78,11 @@ const BASE = [
     q: ['Czy znasz ciąg, w którym każdy wyraz jest sumą dwóch poprzednich?',
         'Czy rozumiesz, dlaczego cyfry arabskie wyparły rzymskie w rachunkach?',
         'Czy rozumiesz związek tego ciągu ze złotą proporcją?'] },
-  { id: 'kopernik', n: 'Mikołaj Kopernik', y: [1473, 1543], f: 'a', e: '☉',
-    d: 'Model heliocentryczny („O obrotach sfer niebieskich”).',
+  { id: 'kopernik', qf: ['a', 'a', 'h'], n: 'Mikołaj Kopernik', y: [1473, 1543], f: 'a', e: '☉',
+    d: 'Model heliocentryczny („O obrotach sfer niebieskich”); także traktat o monecie i prawo wypierania lepszego pieniądza przez gorszy.',
     q: ['Czy potrafisz uzasadnić, że to Ziemia krąży wokół Słońca, a nie odwrotnie?',
         'Czy potrafisz wyjaśnić, dlaczego planety czasem pozornie cofają się na niebie?',
-        'Czy potrafisz wyjaśnić, skąd się biorą pory roku?'] },
+        'Czy rozumiesz, dlaczego „gorszy pieniądz wypiera lepszy” z obiegu?'] },
   { id: 'cardano', n: 'Girolamo Cardano', y: [1501, 1576], f: 'm', e: '√−1',
     d: 'Wzory na równania trzeciego stopnia, pierwsze rachunki z pierwiastkami liczb ujemnych, zalążki rachunku prawdopodobieństwa.',
     q: ['Czy rozumiesz, czym jest pierwiastek z liczby ujemnej?',
@@ -143,7 +148,7 @@ const BASE = [
     q: ['Czy rozumiesz, że istnieją punkty, w których satelita „wisi” w równowadze między dwoma ciałami niebieskimi?',
         'Czy wiesz, że każdą liczbę naturalną można zapisać jako sumę czterech kwadratów?',
         'Czy potrafisz szukać maksimum funkcji przy dodatkowym warunku?'] },
-  { id: 'fourier', qf: ['u', 'f', 'f'], n: 'Joseph Fourier', y: [1768, 1830], f: 'm', e: '∿',
+  { id: 'fourier', qf: ['u', 'f', 'w'], n: 'Joseph Fourier', y: [1768, 1830], f: 'm', e: '∿',
     d: 'Rozkład funkcji na sumę sinusoid, równanie przewodnictwa ciepła, opis efektu cieplarnianego.',
     q: ['Czy rozumiesz, że każdy dźwięk można rozłożyć na sumę prostych fal?',
         'Czy rozumiesz, jak ciepło rozchodzi się wzdłuż metalowego pręta?',
@@ -303,7 +308,7 @@ const BASE = [
     q: ['Czy rozumiesz, że prawdopodobieństwo to liczba od 0 do 1, spełniająca kilka prostych aksjomatów?',
         'Czy potrafisz policzyć prawdopodobieństwo zdarzenia przeciwnego?',
         'Czy rozumiesz, że losowość ciągu można mierzyć długością jego najkrótszego opisu?'] },
-  { id: 'neumann', qf: ['m', 'i', 'i'], n: 'John von Neumann', y: [1903, 1957], f: 'i', e: 'minimax',
+  { id: 'neumann', qf: ['h', 'i', 'i'], n: 'John von Neumann', y: [1903, 1957], f: 'i', e: 'minimax',
     d: 'Teoria gier, architektura komputera z programem w pamięci, samoreplikujące się automaty.',
     q: ['Czy rozumiesz, że w grze dwuosobowej istnieje strategia minimalizująca największą możliwą stratę?',
         'Czy potrafisz wyjaśnić, jak komputer trzyma program i dane w tej samej pamięci?',
@@ -338,7 +343,7 @@ const BASE = [
     q: ['Czy rozumiesz, czym jest fraktal, kształt podobny do siebie w każdej skali?',
         'Czy rozumiesz, dlaczego zmierzona długość linii brzegowej zależy od długości miarki?',
         'Czy potrafisz wygenerować obraz, wielokrotnie powtarzając prosty wzór na liczbach zespolonych?'] },
-  { id: 'nash', w: 'John Nash matematyk', n: 'John Nash', y: [1928, 2015], f: 'm', e: 'NE',
+  { id: 'nash', qf: ['m', 'h', 'h'], w: 'John Nash matematyk', n: 'John Nash', y: [1928, 2015], f: 'm', e: 'NE',
     d: 'Równowaga w grach niekooperacyjnych.',
     q: ['Czy rozumiesz sytuację, w której nikt nie zyska, zmieniając strategię w pojedynkę?',
         'Czy rozumiesz dylemat więźnia?',
@@ -350,7 +355,7 @@ const BASE = [
         'Czy rozumiesz argumenty za tym, że Wszechświat miał początek?'] },
 ];
 
-export const SCIENTISTS = [...BASE, ...MATEMATYKA, ...FIZYKA, ...OPTYKA, ...LOGIKA, ...FILOZOFIA, ...CHEMIA, ...BIOLOGIA, ...MEDYCYNA, ...KRYPTOGRAFIA, ...ZIEMIA, ...INZYNIERIA, ...KOSMONAUTYKA, ...MUZYKA, ...ELEKTRYCZNOSC, ...INFORMATYKA, ...ASTRONOMIA, ...LITERATURA];
+export const SCIENTISTS = [...BASE, ...MATEMATYKA, ...FIZYKA, ...OPTYKA, ...LOGIKA, ...FILOZOFIA, ...CHEMIA, ...BIOLOGIA, ...MEDYCYNA, ...KRYPTOGRAFIA, ...ZIEMIA, ...INZYNIERIA, ...KOSMONAUTYKA, ...MUZYKA, ...ELEKTRYCZNOSC, ...METEOROLOGIA, ...JEZYKOZNAWSTWO, ...PSYCHOLOGIA, ...EKONOMIA, ...INFORMATYKA, ...ASTRONOMIA, ...LITERATURA];
 
 export const FIELDS = {
   m: { name: 'Matematyka', color: '#e8b04b' },
@@ -359,13 +364,17 @@ export const FIELDS = {
   n: { name: 'Elektromagnetyzm', color: '#7c5cff' },
   l: { name: 'Logika', color: '#c27be8' },
   p: { name: 'Filozofia', color: '#d8c3a5' },
+  y: { name: 'Psychologia', color: '#fda4af' },
+  j: { name: 'Językoznawstwo', color: '#fdba74' },
   c: { name: 'Chemia', color: '#5fd38a' },
   b: { name: 'Biologia', color: '#a8d65c' },
   d: { name: 'Medycyna', color: '#e5534b' },
   g: { name: 'Nauki o Ziemi', color: '#b07d4f' },
+  w: { name: 'Meteorologia i klimat', color: '#7dd3fc' },
   i: { name: 'Informatyka', color: '#ef7d63' },
   k: { name: 'Kryptografia', color: '#94a3b8' },
   e: { name: 'Inżynieria', color: '#a3b18a' },
+  h: { name: 'Ekonomia', color: '#bef264' },
   a: { name: 'Astronomia', color: '#f27fb8' },
   r: { name: 'Kosmonautyka', color: '#ff9f43' },
   u: { name: 'Muzyka i akustyka', color: '#ff6fd8' },

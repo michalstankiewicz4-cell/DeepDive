@@ -30,7 +30,7 @@ export default [
     q: ['Czy potrafisz znaleźć najkrótszą drogę w sieci połączeń?',
         'Czy rozumiesz, dlaczego skoki „goto” utrudniają czytanie programów?',
         'Czy rozumiesz, co się dzieje, gdy dwa programy jednocześnie chcą użyć tego samego zasobu?'] },
-  { id: 'sparckjones', n: 'Karen Spärck Jones', y: [1935, 2007], f: 'i', e: 'IDF',
+  { id: 'sparckjones', qf: ['i', 'i', 'j'], n: 'Karen Spärck Jones', y: [1935, 2007], f: 'i', e: 'IDF',
     d: 'Ważenie słów (IDF) w wyszukiwaniu informacji, fundament wyszukiwarek.',
     q: ['Czy rozumiesz, dlaczego rzadkie słowa lepiej opisują dokument niż częste?',
         'Czy potrafisz wyjaśnić, jak wyszukiwarka dobiera wyniki do zapytania?',

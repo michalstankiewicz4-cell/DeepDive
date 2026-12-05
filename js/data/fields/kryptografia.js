@@ -1,6 +1,6 @@
 // Kryptografia (f: 'k'). Turing, Shannon i Babbage mają ją jako dziedzinę dodatkową.
 export default [
-  { id: 'alkindi', w: 'Al-Kindi', n: 'Al-Kindi', y: [801, 873], a: 1, f: 'k', e: 'E T A',
+  { id: 'alkindi', qf: ['j', 'k', 'k'], w: 'Al-Kindi', n: 'Al-Kindi', y: [801, 873], a: 1, f: 'k', e: 'E T A',
     d: 'Pierwszy opis analizy częstości liter, metody łamania szyfrów podstawieniowych.',
     q: ['Czy rozumiesz, dlaczego w każdym języku niektóre litery występują częściej niż inne?',
         'Czy potrafisz złamać prosty szyfr, w którym każdą literę zastąpiono inną?',

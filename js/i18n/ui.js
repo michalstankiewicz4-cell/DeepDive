@@ -4,7 +4,7 @@ export const UI = {
     docTitle: 'Kim byłeś w poprzednim życiu? Quiz o wielkich uczonych | DeepDive',
     title: 'Kim byłeś w poprzednim życiu?',
     intro1: '…ale najpierw odpowiedz na kilka prostych pytań, a nasz specjalny <strong>algorytm frenologiczny</strong> (opatentowany w 1823 roku przez Franza Josepha Galla we współpracy z Johannem Spurzheimem, skalibrowany na trzech czaszkach i jednym arbuzie) obliczy, czyja genialna dusza mieszkała w Twojej głowie, zanim przeprowadziłeś się tam Ty i zacząłeś oglądać seriale.',
-    intro2: 'Badanie obejmuje <strong>siedemnaście dziedzin</strong>: od matematyki, fizyki i chemii, przez medycynę, biologię i filozofię, po kryptografię, kosmonautykę, muzykę i literaturę SF. Możesz wyłączyć te, z którymi Twoja czaszka jest skłócona. Wielu uczonych działało w kilku dziedzinach naraz, więc ich pytania należą do różnych dziedzin. W wersji podstawowej niczego nie musisz liczyć, bo algorytm liczy za Ciebie, wyczuwając guzy rozumu przez ekran (dla lepszego kontaktu możesz przyłożyć czoło do monitora). Pytania są wymieszane, żeby duchy uczonych nie podpowiadały. Odpowiadaj szczerze: duchy uczonych wyczuwają ściemę szybciej niż recenzenci.',
+    intro2: 'Badanie obejmuje <strong>dwadzieścia jeden dziedzin</strong>: od matematyki, fizyki i chemii, przez medycynę, psychologię i filozofię, po kryptografię, ekonomię, kosmonautykę, muzykę i literaturę SF. Możesz wyłączyć te, z którymi Twoja czaszka jest skłócona. Wielu uczonych działało w kilku dziedzinach naraz, więc ich pytania należą do różnych dziedzin. W wersji podstawowej niczego nie musisz liczyć, bo algorytm liczy za Ciebie, wyczuwając guzy rozumu przez ekran (dla lepszego kontaktu możesz przyłożyć czoło do monitora). Pytania są wymieszane, żeby duchy uczonych nie podpowiadały. Odpowiadaj szczerze: duchy uczonych wyczuwają ściemę szybciej niż recenzenci.',
     disclaimer: 'Frenologia jest pseudonauką. Ten quiz też. Ale przynajmniej o tym wie.',
     privacy: '🍪 <strong>Zero ciasteczek, zero śmieci.</strong> Algorytm bada Twoją czaszkę wyłącznie na miejscu, w Twojej przeglądarce. Nic nie wysyła i nikogo nie śledzi. Niczego też nie zapisuje, chyba że sam klikniesz „Zapisz”: wtedy postęp trafia tylko do pamięci Twojej przeglądarki i w każdej chwili możesz go usunąć. Bez tego, kiedy zamkniesz kartę, Twoja poprzednia inkarnacja wraca w zaświaty, a my zapominamy, że w ogóle tu byłeś. Nawet arbuz nic nie pamięta.',
     chooseFields: 'Wybierz dziedziny',
@@ -42,7 +42,7 @@ export const UI = {
     sharedOver: 'Ktoś właśnie się dowiedział, że w poprzednim życiu był(a)',
     sharedCta: 'Sprawdź, kim Ty byłeś →',
     home: '← Start', pantheonTitle: 'Uczeni',
-    pantheonDesc: '{n} uczonych, wynalazców i pisarzy z siedemnastu dziedzin. Wielu z nich działało w kilku dziedzinach naraz.',
+    pantheonDesc: '{n} uczonych, wynalazców i pisarzy z dwudziestu jeden dziedzin. Wielu z nich działało w kilku dziedzinach naraz.',
     all: 'Wszyscy', highlightField: 'Podświetl całą dziedzinę',
     approx: 'ok. ', bc: 'p.n.e.', ad: 'n.e.',
     eraAncient: 'starożytność', eraMedieval: 'średniowiecze', eraRenaissance: 'renesans i rewolucję naukową',
@@ -84,7 +84,7 @@ export const UI = {
     docTitle: 'Who were you in a past life? A quiz about great scientists | DeepDive',
     title: 'Who were you in a past life?',
     intro1: '…but first answer a few simple questions, and our special <strong>phrenological algorithm</strong> (patented in 1823 by Franz Joseph Gall in collaboration with Johann Spurzheim, calibrated on three skulls and one watermelon) will work out whose brilliant soul lived in your head before you moved in and started binge-watching TV shows.',
-    intro2: 'The examination covers <strong>seventeen fields</strong>: from mathematics, physics and chemistry, through medicine, biology and philosophy, to cryptography, spaceflight, music and science fiction. You can switch off the ones your skull doesn’t get along with. Many scientists worked in several fields at once, so their questions belong to different fields. In the basic version you don’t have to calculate anything: the algorithm does it for you, sensing the bumps of intellect through the screen (for better contact, press your forehead against the monitor). Questions are shuffled so the ghosts of scientists can’t whisper the answers. Answer honestly: scientists’ ghosts spot nonsense faster than peer reviewers.',
+    intro2: 'The examination covers <strong>twenty-one fields</strong>: from mathematics, physics and chemistry, through medicine, psychology and philosophy, to cryptography, economics, spaceflight, music and science fiction. You can switch off the ones your skull doesn’t get along with. Many scientists worked in several fields at once, so their questions belong to different fields. In the basic version you don’t have to calculate anything: the algorithm does it for you, sensing the bumps of intellect through the screen (for better contact, press your forehead against the monitor). Questions are shuffled so the ghosts of scientists can’t whisper the answers. Answer honestly: scientists’ ghosts spot nonsense faster than peer reviewers.',
     disclaimer: 'Phrenology is a pseudoscience. So is this quiz. But at least it knows it.',
     privacy: '🍪 <strong>Zero cookies, zero junk.</strong> The algorithm examines your skull locally, in your browser. It sends nothing and tracks no one. It doesn’t save anything either, unless you click “Save”: then your progress goes only into your browser’s storage, and you can delete it at any time. Otherwise, when you close the tab, your past incarnation returns to the afterlife and we forget you were ever here. Even the watermelon remembers nothing.',
     chooseFields: 'Choose fields',
@@ -122,7 +122,7 @@ export const UI = {
     sharedOver: 'Someone just found out that in a past life they were',
     sharedCta: 'Find out who you were →',
     home: '← Start', pantheonTitle: 'Scientists',
-    pantheonDesc: '{n} scientists, inventors and writers from seventeen fields. Many of them worked in several fields at once.',
+    pantheonDesc: '{n} scientists, inventors and writers from twenty-one fields. Many of them worked in several fields at once.',
     all: 'All', highlightField: 'Highlight the whole field',
     approx: 'c. ', bc: 'BC', ad: 'AD',
     eraAncient: 'antiquity', eraMedieval: 'the Middle Ages', eraRenaissance: 'the Renaissance and the Scientific Revolution',
@@ -163,6 +163,6 @@ export const UI = {
 };
 
 export const FIELD_NAMES = {
-  pl: { m: 'Matematyka', f: 'Fizyka', o: 'Optyka', l: 'Logika', p: 'Filozofia', c: 'Chemia', b: 'Biologia', d: 'Medycyna', k: 'Kryptografia', g: 'Nauki o Ziemi', e: 'Inżynieria', r: 'Kosmonautyka', u: 'Muzyka i akustyka', n: 'Elektromagnetyzm', i: 'Informatyka', a: 'Astronomia', s: 'Literatura i SF' },
-  en: { m: 'Mathematics', f: 'Physics', o: 'Optics', l: 'Logic', p: 'Philosophy', c: 'Chemistry', b: 'Biology', d: 'Medicine', k: 'Cryptography', g: 'Earth sciences', e: 'Engineering', r: 'Spaceflight', u: 'Music & acoustics', n: 'Electromagnetism', i: 'Computer science', a: 'Astronomy', s: 'Literature & SF' },
+  pl: { m: 'Matematyka', f: 'Fizyka', o: 'Optyka', l: 'Logika', p: 'Filozofia', c: 'Chemia', b: 'Biologia', d: 'Medycyna', k: 'Kryptografia', g: 'Nauki o Ziemi', e: 'Inżynieria', r: 'Kosmonautyka', u: 'Muzyka i akustyka', n: 'Elektromagnetyzm', w: 'Meteorologia i klimat', j: 'Językoznawstwo', y: 'Psychologia', h: 'Ekonomia', i: 'Informatyka', a: 'Astronomia', s: 'Literatura i SF' },
+  en: { m: 'Mathematics', f: 'Physics', o: 'Optics', l: 'Logic', p: 'Philosophy', c: 'Chemistry', b: 'Biology', d: 'Medicine', k: 'Cryptography', g: 'Earth sciences', e: 'Engineering', r: 'Spaceflight', u: 'Music & acoustics', n: 'Electromagnetism', w: 'Weather & climate', j: 'Linguistics', y: 'Psychology', h: 'Economics', i: 'Computer science', a: 'Astronomy', s: 'Literature & SF' },
 };

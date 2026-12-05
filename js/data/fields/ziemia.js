@@ -11,7 +11,7 @@ export default [
     q: ['Czy rozumiesz, że krajobraz powstaje przez bardzo powolne procesy trwające miliony lat?',
         'Czy potrafisz oszacować, ile lat tworzyła się warstwa osadu?',
         'Czy rozumiesz obieg skał: erozja, osadzanie, wypiętrzanie?'] },
-  { id: 'humboldt', w: 'Alexander von Humboldt', n: 'Alexander von Humboldt', y: [1769, 1859], f: 'g', qf: ['g', 'b', 'g'], e: '∧∧',
+  { id: 'humboldt', qf: ['g', 'b', 'w'], w: 'Alexander von Humboldt', n: 'Alexander von Humboldt', y: [1769, 1859], f: 'g', e: '∧∧',
     d: 'Wyprawy do Ameryki Południowej, piętra roślinności w górach, początki ekologii i klimatologii.',
     q: ['Czy rozumiesz, dlaczego im wyżej w górach, tym zimniej?',
         'Czy potrafisz wyjaśnić, dlaczego na różnych wysokościach rosną inne rośliny?',

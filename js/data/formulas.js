@@ -73,4 +73,6 @@ export const FORMULAS = {
   kirchhoff:   [{ f: 'ΣI<sub>wpł</sub> □ ΣI<sub>wypł</sub>', o: ['=', '>', '<'] }],
   edison:      [{ f: 'P = U · □', o: ['I', 'R', 't'] }],
   hertz:       [{ f: 'c = λ · □', o: ['f', 'T', 'v'] }],
+  fahrenheit:  [{ f: 'F = C · 9/5 + □', o: ['32', '273', '100'] }],
+  torricelli:  [{ f: 'p = ρ · g · □', o: ['h', 'V', 'm'] }],
 };
