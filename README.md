@@ -1,6 +1,6 @@
 # DeepDive · Kim byłeś w poprzednim życiu?
 
-Quiz z matematyki, fizyki i logiki. Odpowiadasz, co rozumiesz i co potrafisz, a na końcu dowiadujesz się,
+Quiz z matematyki, fizyki, logiki, chemii, informatyki i astronomii. Odpowiadasz, co rozumiesz i co potrafisz, a na końcu dowiadujesz się,
 którym uczonym prawdopodobnie byłeś. Wynik pokazuje też oś czasu ze wszystkimi uczonymi.
 
 Strona: https://michalstankiewicz4-cell.github.io/DeepDive/
@@ -13,7 +13,11 @@ css/style.css         style
 js/main.js            start aplikacji
 js/version.js         numer wersji (SemVer)
 js/utils.js           pomocnicze funkcje
-js/data/scientists.js baza uczonych i pytań
+js/data/scientists.js baza uczonych i pytań (matematyka, fizyka, logika) + złączenie dziedzin
+js/data/fields/       chemia.js, informatyka.js, astronomia.js
+js/data/calc.js       zadania z obliczeniami (a/b/c)
+js/data/formulas.js   zadania „uzupełnij wzór”
+js/ui/certificate.js  certyfikat (canvas → PDF/PNG, bez bibliotek)
 js/quiz/engine.js     budowanie puli pytań, poziomy
 js/quiz/scoring.js    punktacja i ranking
 js/ui/screens.js      ekrany: start, quiz, wynik, uczeni
@@ -27,7 +31,8 @@ robots.txt, sitemap.xml
 
 ## Rozwój
 
-- Nowy uczony: dopisz obiekt w `js/data/scientists.js`.
+- Nowy uczony: dopisz obiekt w `js/data/scientists.js` albo w pliku dziedziny w `js/data/fields/`.
+- Nowa dziedzina: nowy plik w `js/data/fields/`, wpis w `FIELDS` i import w `scientists.js`.
 - Nowy poziom (np. z prostymi obliczeniami): dodaj wpis w `LEVELS` w `js/quiz/engine.js`
   i pytania typu `calc` w danych.
 - Przy każdej zmianie podbij `js/version.js` i dopisz wpis do `CHANGELOG.md`.

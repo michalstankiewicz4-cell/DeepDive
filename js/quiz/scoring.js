@@ -15,7 +15,7 @@ export function score(quiz) {
     .map(s => ({ s, pct: per[s.id].got / per[s.id].max, got: per[s.id].got, max: per[s.id].max }));
 
   const fields = {};
-  for (const k of Object.keys(FIELDS)) {
+  for (const k of quiz.fields || Object.keys(FIELDS)) {
     const rs = rows.filter(r => r.s.f === k);
     const got = rs.reduce((t, r) => t + r.got, 0), max = rs.reduce((t, r) => t + r.max, 0);
     fields[k] = max ? got / max : 0;

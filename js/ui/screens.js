@@ -6,9 +6,11 @@ import { renderTimeline } from './timeline.js';
 import { cardHtml } from './card.js';
 import { medallion } from './medallion.js';
 import { formatYears, era } from '../utils.js';
+import { openCertificate } from './certificate.js';
 
 let app, keyHandler = null;
 let calcOn = false; // stan przełącznika na czas sesji (bez zapisywania)
+let chosenFields = Object.keys(FIELDS); // domyślnie wszystkie dziedziny
 
 function setKeys(fn) {
   if (keyHandler) document.removeEventListener('keydown', keyHandler);
@@ -28,7 +30,8 @@ export function showStart() {
       <strong>algorytm frenologiczny</strong> (opatentowany w 1823 roku przez Franza Josepha Galla we współpracy z Johannem Spurzheimem, skalibrowany na trzech czaszkach
       i jednym arbuzie) obliczy, czyja genialna dusza mieszkała w Twojej głowie, zanim przeprowadziłeś się
       tam Ty i zacząłeś oglądać seriale.</p>
-    <p class="lead">Badanie obejmuje <strong>trzy dziedziny: matematykę, fizykę i logikę</strong>.
+    <p class="lead">Badanie obejmuje <strong>sześć dziedzin: matematykę, fizykę, logikę, chemię, informatykę
+      i astronomię</strong>. Możesz wyłączyć te, z którymi Twoja czaszka jest skłócona.
       W wersji podstawowej niczego nie musisz liczyć, bo algorytm liczy za Ciebie, wyczuwając guzy rozumu przez ekran
       (dla lepszego kontaktu możesz przyłożyć czoło do monitora). Pytania są wymieszane, żeby duchy uczonych
       nie podpowiadały. Odpowiadaj szczerze: duchy uczonych wyczuwają ściemę szybciej niż recenzenci.</p>
@@ -36,8 +39,10 @@ export function showStart() {
     <p class="privacy">🍪 <strong>Zero ciasteczek, zero śmieci.</strong> Algorytm bada Twoją czaszkę wyłącznie
       na miejscu, w Twojej przeglądarce. Nic nie zapisuje, nic nie wysyła i nikogo nie śledzi. Kiedy zamkniesz kartę,
       Twoja poprzednia inkarnacja wraca w zaświaty, a my zapominamy, że w ogóle tu byłeś. Nawet arbuz nic nie pamięta.</p>
+    <h2>Wybierz dziedziny</h2>
     <div class="fields">${Object.entries(FIELDS).map(([k, f]) =>
-      `<span class="tag big" style="--c:${f.color}">${f.name} · ${counts[k]}</span>`).join('')}</div>
+      `<button class="tag big field-toggle${chosenFields.includes(k) ? ' on' : ''}" data-f="${k}" style="--c:${f.color}"
+        aria-pressed="${chosenFields.includes(k)}">${f.name} · ${counts[k]}</button>`).join('')}</div>
     <h2>Wybierz długość</h2>
     <label class="toggle"><input type="checkbox" id="with-calc" ${calcOn ? 'checked' : ''}>
       <span class="switch"></span>
@@ -46,12 +51,25 @@ export function showStart() {
         za to algorytm frenologiczny przestaje wierzyć na słowo i zaczyna sprawdzać.</span></label>
     <div class="levels">${Object.entries(LEVELS).map(([k, l]) =>
       `<button class="level" data-level="${k}"><b>${l.name}</b>
-        <span>${l.desc} · ${SCIENTISTS.length * l.perScientist} pytań</span></button>`).join('')}</div>
+        <span>${l.desc} · <span class="qcount" data-per="${l.perScientist}"></span> pytań</span></button>`).join('')}</div>
     <button class="link" id="go-pantheon">Zobacz wszystkich uczonych (${SCIENTISTS.length}) i oś czasu →</button>
   </section>`;
   const calcBox = app.querySelector('#with-calc');
   calcBox.onchange = () => { calcOn = calcBox.checked; };
-  app.querySelectorAll('.level').forEach(b => b.onclick = () => showQuiz(new Quiz(b.dataset.level, calcBox.checked)));
+  const updateCounts = () => {
+    const n = SCIENTISTS.filter(s => chosenFields.includes(s.f)).length;
+    app.querySelectorAll('.qcount').forEach(c => c.textContent = n * +c.dataset.per);
+  };
+  app.querySelectorAll('.field-toggle').forEach(b => b.onclick = () => {
+    const k = b.dataset.f, on = chosenFields.includes(k);
+    if (on && chosenFields.length === 1) { b.classList.add('shake'); setTimeout(() => b.classList.remove('shake'), 400); return; }
+    chosenFields = on ? chosenFields.filter(x => x !== k) : [...chosenFields, k];
+    b.classList.toggle('on', !on); b.setAttribute('aria-pressed', String(!on));
+    updateCounts();
+  });
+  updateCounts();
+  app.querySelectorAll('.level').forEach(b => b.onclick = () =>
+    showQuiz(new Quiz(b.dataset.level, calcBox.checked, Object.keys(FIELDS).filter(k => chosenFields.includes(k)))));
   app.querySelector('#go-pantheon').onclick = () => showPantheon();
 }
 
@@ -168,7 +186,7 @@ function showResults(quiz) {
     </div>
 
     <h2>Twoje dziedziny</h2>
-    <div class="bars">${Object.entries(FIELDS).map(([k, f]) => `
+    <div class="bars">${Object.entries(FIELDS).filter(([k]) => r.fields[k] !== undefined).map(([k, f]) => `
       <div class="bar"><span>${f.name}</span>
         <div class="track"><div style="width:${r.fields[k] * 100}%;background:${f.color}"></div></div>
         <b>${Math.round(r.fields[k] * 100)}%</b></div>`).join('')}
@@ -186,6 +204,7 @@ function showResults(quiz) {
     <div id="tl-card"></div>
 
     <div class="actions">
+      <button class="level cert-btn" id="cert"><b>🎓 Certyfikat do CV</b><span>PNG, generowany u Ciebie</span></button>
       <button class="level" id="again"><b>Jeszcze raz</b></button>
       <button class="level" id="pantheon"><b>Wszyscy uczeni</b></button>
     </div></section>`;
@@ -194,6 +213,7 @@ function showResults(quiz) {
     onPick: id => { app.querySelector('#tl-card').innerHTML = cardHtml(byId[id], { pct: r.pctById[id] }); },
   });
   app.querySelector('#again').onclick = showStart;
+  app.querySelector('#cert').onclick = () => openCertificate(r, quiz);
   app.querySelector('#pantheon').onclick = () => showPantheon();
   window.scrollTo(0, 0);
 }
@@ -204,7 +224,7 @@ export function showPantheon() {
   app.innerHTML = `<section class="screen pantheon">
     <button class="link" id="home">← Start</button>
     <h1>Uczeni</h1>
-    <p class="muted">${SCIENTISTS.length} uczonych z trzech dziedzin: matematyki, fizyki i logiki.</p>
+    <p class="muted">${SCIENTISTS.length} uczonych z sześciu dziedzin: matematyki, fizyki, logiki, chemii, informatyki i astronomii.</p>
     <div class="filters"><button class="chip on" data-f="all">Wszyscy</button>${Object.entries(FIELDS).map(([k, f]) =>
       `<button class="chip" data-f="${k}" style="--c:${f.color}">${f.name}</button>`).join('')}</div>
     <div id="tl"></div>

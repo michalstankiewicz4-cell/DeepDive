@@ -31,4 +31,16 @@ export const FORMULAS = {
   heisenberg: [{ f: 'Δx · Δp □ ħ / 2', o: ['≥', '≤', '='] }],
   shannon:    [{ f: 'liczba bitów = log<sub>□</sub> N', o: ['2', '10', 'e'] }],
   mandelbrot: [{ f: 'z → z<sup>□</sup> + c', o: ['2', '3', '½'] }],
+  // chemia
+  boyle:      [{ f: 'p₁ · V₁ = p₂ · □', o: ['V₂', 'V₁', 'p₁'] }],
+  lavoisier:  [{ f: '2H₂ + O₂ → 2H₂□', o: ['O', 'O₂', 'H'] }],
+  dalton:     [{ f: 'H₂SO□  (kwas siarkowy)', o: ['₄', '₃', '₂'] }],
+  avogadro:   [{ f: 'N = n · N<sub>□</sub>', o: ['A', 'm', '0'] }],
+  arrhenius:  [{ f: 'pH = −log[□]', o: ['H⁺', 'OH⁻', 'H₂O'] }],
+  // informatyka
+  codd:       [{ f: 'SELECT * □ uczeni', o: ['FROM', 'WHERE', 'INTO'] }],
+  ritchie:    [{ f: 'printf("Hello, world")□', o: [';', ':', '.'] }],
+  // astronomia
+  hubble:     [{ f: 'v = H₀ · □', o: ['d', 't', 'c'] }],
+  leavitt:    [{ f: 'jasność ∝ 1 / r<sup>□</sup>', o: ['2', '1', '3'] }],
 };

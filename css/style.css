@@ -124,7 +124,6 @@ button:disabled { opacity: .35; cursor: default; }
 .card { transition: box-shadow .3s, opacity .3s, transform .3s; }
 .pantheon:not([data-hl="all"]):not(:not([data-hl])) .card:not(.hl) { opacity: .28; }
 .pantheon .card.hl { box-shadow: 0 0 0 1.5px var(--c, var(--gold)), 0 0 24px -6px var(--c, var(--gold)); transform: translateY(-2px); }
-.card[data-field="m"] { --c: #e8b04b; } .card[data-field="f"] { --c: #5fb3e8; } .card[data-field="l"] { --c: #c27be8; }
 .pantheon:not([data-hl="all"]):not(:not([data-hl])) .tl-item:not(.hl) { opacity: .12 !important; }
 .pantheon .tl-item.hl { opacity: 1 !important; }
 .pantheon .tl-item.hl .tl-label { font-weight: 700; }
@@ -187,3 +186,23 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .formula sup, .formula sub { font-size: .55em; }
 .formula .gap { color: var(--gold); display: inline-block; animation: gap 1.4s ease-in-out infinite; }
 @keyframes gap { 50% { opacity: .35; } }
+
+/* wybór dziedzin */
+button.field-toggle { background: none; cursor: pointer; opacity: .4; transition: opacity .2s, background .2s; }
+button.field-toggle.on { opacity: 1; background: rgba(255, 255, 255, .05); }
+button.field-toggle:not(.on) { text-decoration: line-through; }
+.shake { animation: shake .35s; }
+@keyframes shake { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+.cert-btn { border-color: var(--gold); }
+
+/* okno certyfikatu */
+.modal { position: fixed; inset: 0; background: rgba(5, 6, 12, .78); backdrop-filter: blur(4px); z-index: 100;
+  display: flex; align-items: center; justify-content: center; padding: 16px; animation: fade .25s ease; overflow-y: auto; }
+.modal-card { background: var(--bg2); border: 1px solid var(--line); border-radius: 16px; padding: 22px;
+  width: min(900px, 100%); max-height: 100%; overflow-y: auto; }
+.modal-card h2 { margin-top: 0; }
+.modal-card input { width: 100%; font: inherit; font-size: 17px; color: var(--ink); background: var(--bg);
+  border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; margin: 6px 0 14px; }
+.modal-card input:focus { outline: none; border-color: var(--gold); }
+#cert-canvas { width: 100%; height: auto; border-radius: 6px; box-shadow: 0 8px 30px rgba(0, 0, 0, .5); }
+.modal-card .actions { margin-top: 16px; }

@@ -3,7 +3,7 @@ import { formatYears, wikiUrl } from '../utils.js';
 import { medallion } from './medallion.js';
 
 export function cardHtml(s, { pct, size = 96 } = {}) {
-  return `<article class="card" data-field="${s.f}" id="card-${s.id}">
+  return `<article class="card" data-field="${s.f}" id="card-${s.id}" style="--c:${FIELDS[s.f].color}">
     ${medallion(s, size)}
     <div class="card-body">
       <h3>${s.n}</h3>

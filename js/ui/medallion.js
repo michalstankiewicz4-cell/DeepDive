@@ -9,7 +9,7 @@ export function medallion(s, size = 96) {
   const len = [...s.e].length;
   const fs = len <= 2 ? 34 : len <= 4 ? 26 : len <= 7 ? 18 : len <= 9 ? 14 : 11;
   const gid = `g-${s.id}-${size}`;
-  return `<svg class="medal" viewBox="0 0 100 100" width="${size}" height="${size}" role="img" aria-label="${s.n}">
+  return `<svg xmlns="http://www.w3.org/2000/svg" class="medal" viewBox="0 0 100 100" width="${size}" height="${size}" role="img" aria-label="${s.n}">
     <defs><radialGradient id="${gid}" cx="35%" cy="30%" r="75%">
       <stop offset="0" stop-color="${c}" stop-opacity=".55"/>
       <stop offset=".6" stop-color="#1a1d2e"/><stop offset="1" stop-color="#0d0f1a"/></radialGradient></defs>

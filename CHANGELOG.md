@@ -3,6 +3,16 @@
 Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersje: [SemVer](https://semver.org/lang/pl/).
 Numer wersji trzymany jest w `js/version.js`.
 
+## [1.5.0] – 2026-12-05
+### Dodane
+- Trzy nowe dziedziny: chemia (12 uczonych), informatyka (12) i astronomia (13); razem 96 uczonych.
+- Wybór dziedzin na starcie (domyślnie wszystkie włączone), liczba pytań przelicza się na bieżąco.
+- Zadania z obliczeniami i luki we wzorach dla nowych uczonych (np. 2H₂ + O₂ → 2H₂□, SELECT * □ uczeni, v = H₀ · □).
+- Certyfikat reinkarnacji do CV: PDF (A4) lub PNG, generowany w przeglądarce bez bibliotek, z opcjonalnym imieniem.
+### Zmienione
+- Lovelace, Turing, Shannon i von Neumann przeniesieni do informatyki; Kopernik i Kepler do astronomii.
+- Nowa miniatura do udostępniania z sześcioma dziedzinami, zaktualizowane opisy SEO.
+
 ## [1.4.0] – 2026-12-05
 ### Dodane
 - Tryb „Z obliczeniami”: część pytań zamienia się w zadania z odpowiedziami a/b/c i „Nie wiem”; długość quizu się nie zmienia

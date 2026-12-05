@@ -1,24 +1,24 @@
 <!DOCTYPE html><html><head><meta charset="utf-8"><style>
 body{margin:0;width:1200px;height:630px;overflow:hidden;font-family:system-ui,'Segoe UI',sans-serif;color:#f4ecd8;
 background:radial-gradient(ellipse at 20% 0%,#2a3160 0%,#0d0f1a 65%)}
-.wrap{position:absolute;inset:0;padding:70px 80px;display:flex;flex-direction:column;justify-content:center}
+.wrap{position:absolute;inset:0;padding:50px 80px;display:flex;flex-direction:column;justify-content:center}
 .over{letter-spacing:.25em;text-transform:uppercase;color:#e8b04b;font-size:22px;margin-bottom:18px}
 h1{font-family:Georgia,serif;font-weight:normal;font-size:84px;line-height:1.02;margin:0 0 24px;max-width:700px}
 p{font-size:28px;color:#c9c3b2;margin:0;max-width:640px;line-height:1.35}
-.tags{display:flex;gap:14px;margin-top:34px}
-.tag{border:2px solid var(--c);color:var(--c);border-radius:99px;padding:8px 22px;font-size:24px}
+.tags{display:flex;gap:12px;margin-top:30px}
+.tag{border:2px solid var(--c);color:var(--c);border-radius:99px;padding:6px 18px;font-size:22px}
 #medals{position:absolute;right:40px;top:40px;width:430px;height:550px}
 #medals svg{position:absolute}
 </style></head><body>
 <div class="wrap"><div class="over">Quiz · algorytm frenologiczny</div>
 <h1>Kim byłeś w poprzednim życiu?</h1>
 <p>Odpowiedz na kilka pytań i sprawdź, którym wielkim uczonym byłeś.</p>
-<div class="tags"><span class="tag" style="--c:#e8b04b">Matematyka</span><span class="tag" style="--c:#5fb3e8">Fizyka</span><span class="tag" style="--c:#c27be8">Logika</span></div></div>
+<div class="tags"><span class="tag" style="--c:#e8b04b">Matematyka</span><span class="tag" style="--c:#5fb3e8">Fizyka</span><span class="tag" style="--c:#c27be8">Logika</span></div><div class="tags" style="margin-top:12px"><span class="tag" style="--c:#5fd38a">Chemia</span><span class="tag" style="--c:#ef7d63">Informatyka</span><span class="tag" style="--c:#f27fb8">Astronomia</span></div></div>
 <div id="medals"></div>
 <script type="module">
 import { byId } from '../js/data/scientists.js';
 import { medallion } from '../js/ui/medallion.js';
-const pos=[['pitagoras',170,10,190],['einstein',10,170,170],['newton',230,230,180],['godel',60,380,140],['euler',260,420,130]];
+const pos=[['pitagoras',170,10,190],['einstein',10,170,170],['newton',230,230,180],['mendelejew',40,375,145],['hubble',255,420,130]];
 const m=document.getElementById('medals');
 for(const [id,x,y,s] of pos){const d=document.createElement('div');d.innerHTML=medallion(byId[id],s);const svg=d.firstElementChild;svg.style.left=x+'px';svg.style.top=y+'px';m.append(svg);}
 document.body.dataset.ready=1;

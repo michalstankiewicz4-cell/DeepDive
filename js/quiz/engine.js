@@ -31,10 +31,10 @@ function taskPool(sid) {
 
 // Tryb z obliczeniami nie wydłuża quizu: zadanie zastępuje jedno pytanie uczonego.
 // Przy 1 pytaniu na uczonego zamieniamy losowo połowę, żeby nie zrobił się z tego sam test.
-export function buildQuestions(levelKey, withCalc = false) {
+export function buildQuestions(levelKey, withCalc = false, fields = null) {
   const { perScientist } = LEVELS[levelKey];
   const pool = [];
-  for (const s of SCIENTISTS) {
+  for (const s of SCIENTISTS.filter(x => !fields || fields.includes(x.f))) {
     const qs = shuffle(s.q.map((text, i) => ({ sid: s.id, text, idx: i, type: 'self' }))).slice(0, perScientist);
     const tasks = withCalc ? taskPool(s.id) : [];
     if (tasks.length && (perScientist > 1 || Math.random() < 0.5)) {
@@ -50,10 +50,11 @@ export function buildQuestions(levelKey, withCalc = false) {
 export const calcCount = () => SCIENTISTS.reduce((n, s) => n + taskPool(s.id).length, 0);
 
 export class Quiz {
-  constructor(levelKey, withCalc = false) {
+  constructor(levelKey, withCalc = false, fields = null) {
     this.level = levelKey;
     this.withCalc = withCalc;
-    this.questions = buildQuestions(levelKey, withCalc);
+    this.fields = fields;
+    this.questions = buildQuestions(levelKey, withCalc, fields);
     this.answers = new Array(this.questions.length).fill(null);
     this.picks = new Array(this.questions.length).fill(null); // wybrana opcja w zadaniach calc
     this.pos = 0;
