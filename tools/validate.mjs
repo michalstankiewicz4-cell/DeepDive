@@ -7,6 +7,8 @@ import { UI, FIELD_NAMES } from '../js/i18n/ui.js';
 import EN_SCI from '../js/i18n/en/scientists.js';
 import EN_CALC from '../js/i18n/en/calc.js';
 import EN_FORM from '../js/i18n/en/formulas.js';
+import { Quiz } from '../js/quiz/engine.js';
+import { serialize, deserialize, SAVE_SCHEMA } from '../js/quiz/save.js';
 
 const errors = [];
 const err = (where, msg) => errors.push(`${where}: ${msg}`);
@@ -73,6 +75,30 @@ for (const k of kp) {
 }
 for (const lang of Object.keys(FIELD_NAMES)) for (const k of Object.keys(FIELDS))
   if (!FIELD_NAMES[lang][k]) err('dziedziny', `brak nazwy dziedziny „${k}” w ${lang}`);
+
+// Zapis postępu: serializacja → deserializacja musi dać ten sam stan; zły format musi być odrzucony.
+for (const level of ['quick', 'full']) {
+  const q = new Quiz(level, true, null);
+  q.questions.slice(0, 25).forEach(() => q.answer([0, 1, 2][Math.floor(Math.random() * 3)]));
+  const data = JSON.parse(JSON.stringify(serialize(q)));
+  try {
+    const { quiz: r, dropped } = deserialize(data);
+    if (dropped) err('zapis', `${level}: pominięto ${dropped} pytań przy odtwarzaniu bieżącej wersji`);
+    if (r.questions.length !== q.questions.length) err('zapis', `${level}: inna liczba pytań po odtworzeniu`);
+    if (r.pos !== q.pos) err('zapis', `${level}: inna pozycja po odtworzeniu`);
+    if (JSON.stringify(r.answers) !== JSON.stringify(q.answers)) err('zapis', `${level}: inne odpowiedzi po odtworzeniu`);
+    if (r.questions.some((x, i) => x.sid !== q.questions[i].sid || x.type !== q.questions[i].type)) err('zapis', `${level}: inne pytania po odtworzeniu`);
+  } catch (e) { err('zapis', `${level}: odtworzenie nie powiodło się (${e.message})`); }
+  try { deserialize({ ...data, schema: SAVE_SCHEMA + 1 }); err('zapis', 'niezgodny format nie został odrzucony'); } catch { /* oczekiwane */ }
+  // stary zapis bez jednego uczonego: po wczytaniu jego pytania mają dojść, a odpowiedzi zostać
+  const missing = data.items[data.items.length - 1].s;
+  const old = { ...data, data: 'stara-wersja', items: data.items.filter(it => it.s !== missing) };
+  try {
+    const { quiz: r, added } = deserialize(old);
+    if (!added || !r.questions.some(x => x.sid === missing)) err('zapis', `${level}: nie dołożono pytań nowego uczonego`);
+    if (r.answeredCount !== old.items.filter(it => it.a !== null).length) err('zapis', `${level}: zgubiono odpowiedzi przy dokładaniu pytań`);
+  } catch (e) { err('zapis', `${level}: dokładanie pytań nie powiodło się (${e.message})`); }
+}
 
 const formulasCount = Object.values(FORMULAS).reduce((n, l) => n + l.length, 0);
 if (errors.length) {

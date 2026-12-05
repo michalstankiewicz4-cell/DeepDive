@@ -3,6 +3,31 @@
 Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersje: [SemVer](https://semver.org/lang/pl/).
 Numer wersji trzymany jest w `js/version.js`.
 
+## [1.12.0] – 2026-12-05
+### Dodane
+- Zapis postępu na życzenie: „💾 Zapisz” (pamięć przeglądarki) i „⬇ Eksport” (plik JSON) w trakcie quizu; na starcie „Kontynuuj”, „Usuń zapis” i „⬆ Wczytaj postęp z pliku” (`js/quiz/save.js`).
+- Kontrola wersji zapisu: numer formatu (`SAVE_SCHEMA`), wersja aplikacji i odcisk danych. Niezgodny format jest odrzucany z komunikatem; przy zmienionych danych odtwarzane są pasujące pytania, a pominięte zgłaszane.
+- Pytania zapisywane przez identyfikatory (uczony, numer pytania, odpowiedź), więc zapis działa po zmianie języka.
+- Wczytanie zapisu z wcześniejszej wersji dokłada pytania nowych uczonych z wybranych dziedzin.
+- Zapis ukończonego quizu jest automatycznie usuwany.
+### Zmienione
+- Tekst o prywatności: zapis tylko po kliknięciu „Zapisz”, do usunięcia w każdej chwili.
+
+## [1.11.0] – 2026-12-05
+### Dodane
+- Sześć nowych dziedzin (razem 17) i 44 nowe postaci (razem 216):
+  - Kryptografia: al-Kindi, Alberti, Vigenère, Vernam, Rejewski, Zygalski, Różycki; dodatkowo Turing, Shannon, Babbage.
+  - Nauki o Ziemi: Merkator, Hutton, Humboldt, Lyell, Domeyko, Wegener, Richter, Tharp; dodatkowo Eratostenes, Ptolemeusz, al-Biruni, Shen Kuo, Snellius.
+  - Inżynieria: Heron, Leonardo da Vinci, Watt, Ignacy Łukasiewicz, bracia Wright, Hedy Lamarr; dodatkowo Archimedes, Babbage, Huygens, Tesla.
+  - Kosmonautyka: Ciołkowski, Goddard, Oberth, Kondratiuk, Korolow, Katherine Johnson; dodatkowo Verne, Żuławski, Clarke.
+  - Muzyka i akustyka: Vincenzo Galilei, Mersenne, Sauveur, Rameau, Chladni, Helmholtz, Moog; dodatkowo Fourier, Doppler, Lovelace.
+  - Elektromagnetyzm: Gilbert, Franklin, Coulomb, Galvani, Volta, Ampère, Ørsted, Kirchhoff, Edison, Hertz; przeniesieni Faraday, Ohm, Tesla; dodatkowo Maxwell.
+- Zadania i luki we wzorach dla nowych postaci (m.in. szyfr Cezara, XOR, wzór rakietowy, prawo Coulomba).
+### Zmienione
+- Nowe pytania z kryptografii u Turinga, Shannona i Babbage'a (PL i EN).
+- Certyfikat pokazuje 6 najmocniejszych dziedzin; teksty startowe bez pełnej listy dziedzin.
+- Miniatura: „17 fields · 216 scientists”.
+
 ## [1.10.1] – 2026-12-05
 ### Dodane
 - Podpowiedź przy wyborze długości: mniej pytań przez wyłączenie dziedzin.

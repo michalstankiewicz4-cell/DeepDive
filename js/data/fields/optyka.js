@@ -15,7 +15,7 @@ export default [
     q: ['Czy rozumiesz, dlaczego słomka w szklance wody wygląda na złamaną?',
         'Czy potrafisz wyjaśnić, dlaczego przedmioty w oddali wydają się mniejsze?',
         'Czy rozumiesz, jak lustro wklęsłe skupia światło?'] },
-  { id: 'snell', qf: ['o', 'o', 'm'], w: 'Willebrord Snell', n: 'Willebrord Snellius', y: [1580, 1626], f: 'o', e: 'sin α / sin β',
+  { id: 'snell', qf: ['o', 'o', 'g'], w: 'Willebrord Snell', n: 'Willebrord Snellius', y: [1580, 1626], f: 'o', e: 'sin α / sin β',
     d: 'Prawo załamania światła; także pomiar Ziemi metodą triangulacji.',
     q: ['Czy rozumiesz, dlaczego światło zagina się na granicy powietrza i wody?',
         'Czy potrafisz wyjaśnić, czym jest współczynnik załamania?',

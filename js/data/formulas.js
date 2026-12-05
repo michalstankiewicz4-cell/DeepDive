@@ -59,4 +59,18 @@ export const FORMULAS = {
   mendel:      [{ f: 'Aa × Aa → AA : Aa : aa = 1 : □ : 1', o: ['2', '3', '4'] }],
   crick:       [{ f: 'A – T,  C – □', o: ['G', 'A', 'U'] }],
   harvey:      [{ f: 'pojemność minutowa = objętość wyrzutowa × □', o: ['tętno', 'ciśnienie', 'masa ciała'] }],
+  // nowe dziedziny
+  vigenere:    [{ f: 'C = (P + □) mod 26', o: ['K', '26', 'C'] }],
+  vernam:      [{ f: 'C = P ⊕ □', o: ['K', 'C', 'P'] }],
+  richter:     [{ f: 'M ≈ log<sub>10</sub> □', o: ['A', 'T', 'M'] }],
+  heron:       [{ f: 'P = √(s(s − a)(s − b)(s − □))', o: ['c', 'a', 's'] }],
+  watt:        [{ f: 'P = W / □', o: ['t', 'F', 's'] }],
+  ciolkowski:  [{ f: 'Δv = vₑ · ln(m₀ / □)', o: ['mₖ', 'm₀', 'vₑ'] }],
+  oberth:      [{ f: 'v₁ ≈ √(g · □)', o: ['R', 'h', 'm'] }],
+  mersenne:    [{ f: 'f = 1/(2L) · √(T / □)', o: ['μ', 'L', 'f'] }],
+  sauveur:     [{ f: 'fₙ = n · □', o: ['f₁', 'n', 'λ'] }],
+  coulomb:     [{ f: 'F = k · q₁q₂ / r<sup>□</sup>', o: ['2', '1', '3'] }],
+  kirchhoff:   [{ f: 'ΣI<sub>wpł</sub> □ ΣI<sub>wypł</sub>', o: ['=', '>', '<'] }],
+  edison:      [{ f: 'P = U · □', o: ['I', 'R', 't'] }],
+  hertz:       [{ f: 'c = λ · □', o: ['f', 'T', 'v'] }],
 };

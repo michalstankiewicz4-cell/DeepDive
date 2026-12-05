@@ -230,3 +230,19 @@ footer a:hover { color: var(--gold); }
 .tag.minor { opacity: .75; border-style: dashed; }
 
 .hint-line { font-size: 13px; color: var(--muted); font-style: italic; margin: 0 0 12px; }
+
+/* zapis postępu */
+.save-btns { display: flex; gap: 14px; }
+.save-btns .link { color: var(--muted); font-size: 14px; }
+.save-btns .link:hover { color: var(--gold); }
+.resume { display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap;
+  background: var(--bg2); border: 1px solid var(--gold); border-radius: 12px; padding: 14px 18px; margin: 18px 0 4px; max-width: 720px; }
+.resume b { display: block; font-family: var(--serif); font-weight: normal; font-size: 19px; }
+.resume-actions { display: flex; align-items: center; gap: 14px; }
+.resume-actions .link { margin: 0; }
+.resume .level { min-width: 0; padding: 10px 18px; }
+.notice { background: rgba(232, 97, 97, .12); border: 1px solid #e86161; border-radius: 10px; padding: 10px 14px;
+  max-width: 720px; margin: 12px 0; font-size: 14px; }
+.notice[hidden] { display: none; }
+.start-links { display: flex; gap: 24px; flex-wrap: wrap; }
+@media (max-width: 600px) { .qnav { flex-wrap: wrap; justify-content: center; } .save-btns { order: 3; width: 100%; justify-content: center; } }

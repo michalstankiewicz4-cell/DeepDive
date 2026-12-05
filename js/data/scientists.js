@@ -1,4 +1,5 @@
-// Baza uczonych. f: 'm' matematyka, 'f' fizyka, 'l' logika, 'c' chemia, 'i' informatyka, 'a' astronomia, 's' literatura i SF, 'o' optyka, 'p' filozofia, 'b' biologia, 'd' medycyna.
+// Baza uczonych. f: 'm' matematyka, 'f' fizyka, 'l' logika, 'c' chemia, 'i' informatyka, 'a' astronomia, 's' literatura i SF, 'o' optyka, 'p' filozofia, 'b' biologia, 'd' medycyna,
+// 'k' kryptografia, 'g' nauki o Ziemi, 'e' inżynieria, 'r' kosmonautyka, 'u' muzyka i akustyka, 'n' elektromagnetyzm.
 // y: [narodziny, śmierć] (ujemne = p.n.e.), a: lata przybliżone.
 // e: symbol na medalionie, d: odkrycia, q: pytania samooceny (bez nazwisk).
 // Przyszłe poziomy trudności: dodaj pole `calc: [{ text, answer, options }]`.
@@ -14,6 +15,12 @@ import OPTYKA from './fields/optyka.js';
 import FILOZOFIA from './fields/filozofia.js';
 import BIOLOGIA from './fields/biologia.js';
 import MEDYCYNA from './fields/medycyna.js';
+import KRYPTOGRAFIA from './fields/kryptografia.js';
+import ZIEMIA from './fields/ziemia.js';
+import INZYNIERIA from './fields/inzynieria.js';
+import KOSMONAUTYKA from './fields/kosmonautyka.js';
+import MUZYKA from './fields/muzyka.js';
+import ELEKTRYCZNOSC from './fields/elektrycznosc.js';
 
 const BASE = [
   { id: 'tales', n: 'Tales z Miletu', y: [-624, -546], a: 1, f: 'm', e: '∠90°',
@@ -41,12 +48,12 @@ const BASE = [
     q: ['Czy potrafisz udowodnić, że liczb pierwszych jest nieskończenie wiele?',
         'Czy potrafisz znaleźć największy wspólny dzielnik metodą kolejnych dzieleń z resztą?',
         'Czy rozumiesz, czym jest aksjomat i dlaczego geometria na nich stoi?'] },
-  { id: 'archimedes', qf: ['f', 'f', 'm'], n: 'Archimedes', y: [-287, -212], a: 1, f: 'f', e: 'π',
+  { id: 'archimedes', qf: ['f', 'e', 'm'], n: 'Archimedes', y: [-287, -212], a: 1, f: 'f', e: 'π',
     d: 'Prawo wyporu, zasada dźwigni, przybliżenie π, objętość kuli.',
     q: ['Czy rozumiesz, dlaczego ciała zanurzone w wodzie wydają się lżejsze?',
         'Czy potrafisz wyjaśnić, jak długą dźwignią można podnieść ogromny ciężar?',
         'Czy potrafisz oszacować liczbę π, wpisując wielokąty w okrąg?'] },
-  { id: 'eratostenes', qf: ['m', 'a', 'a'], n: 'Eratostenes', y: [-276, -194], a: 1, f: 'm', e: '⊙ 7,2°',
+  { id: 'eratostenes', qf: ['m', 'a', 'g'], n: 'Eratostenes', y: [-276, -194], a: 1, f: 'm', e: '⊙ 7,2°',
     d: 'Sito do wyszukiwania liczb pierwszych, pomiar obwodu Ziemi.',
     q: ['Czy potrafisz wypisać liczby pierwsze, skreślając kolejne wielokrotności?',
         'Czy rozumiesz, jak z długości cieni w dwóch miastach zmierzyć obwód Ziemi?',
@@ -101,7 +108,7 @@ const BASE = [
     q: ['Czy potrafisz zbudować trójkąt liczb, w którym każda liczba jest sumą dwóch nad nią?',
         'Czy rozumiesz, dlaczego ciśnienie w cieczy rozchodzi się równo we wszystkich kierunkach?',
         'Czy potrafisz policzyć, na ile sposobów można wybrać 3 osoby z 10?'] },
-  { id: 'huygens', qf: ['o', 'f', 'f'], n: 'Christiaan Huygens', y: [1629, 1695], f: 'o', e: 'λ',
+  { id: 'huygens', qf: ['o', 'e', 'f'], n: 'Christiaan Huygens', y: [1629, 1695], f: 'o', e: 'λ',
     d: 'Falowa teoria światła, zegar wahadłowy, siła odśrodkowa, pierścienie Saturna.',
     q: ['Czy rozumiesz, że światło można opisać jako falę?',
         'Czy potrafisz wyjaśnić, jak działa zegar wahadłowy?',
@@ -136,7 +143,7 @@ const BASE = [
     q: ['Czy rozumiesz, że istnieją punkty, w których satelita „wisi” w równowadze między dwoma ciałami niebieskimi?',
         'Czy wiesz, że każdą liczbę naturalną można zapisać jako sumę czterech kwadratów?',
         'Czy potrafisz szukać maksimum funkcji przy dodatkowym warunku?'] },
-  { id: 'fourier', qf: ['m', 'f', 'f'], n: 'Joseph Fourier', y: [1768, 1830], f: 'm', e: '∿',
+  { id: 'fourier', qf: ['u', 'f', 'f'], n: 'Joseph Fourier', y: [1768, 1830], f: 'm', e: '∿',
     d: 'Rozkład funkcji na sumę sinusoid, równanie przewodnictwa ciepła, opis efektu cieplarnianego.',
     q: ['Czy rozumiesz, że każdy dźwięk można rozłożyć na sumę prostych fal?',
         'Czy rozumiesz, jak ciepło rozchodzi się wzdłuż metalowego pręta?',
@@ -146,12 +153,12 @@ const BASE = [
     q: ['Czy potrafisz dodać liczby od 1 do 100 sprytnie, bez sumowania po kolei?',
         'Czy rozumiesz, dlaczego wiele zjawisk układa się w krzywą dzwonową?',
         'Czy potrafisz rozwiązać układ równań metodą eliminacji?'] },
-  { id: 'ohm', n: 'Georg Ohm', y: [1789, 1854], f: 'f', e: 'U = R·I',
+  { id: 'ohm', n: 'Georg Ohm', y: [1789, 1854], f: 'n', e: 'U = R·I',
     d: 'Prawo wiążące napięcie, natężenie i opór.',
     q: ['Czy potrafisz policzyć natężenie prądu, znając napięcie i opór?',
         'Czy rozumiesz, dlaczego cienki drut grzeje się bardziej niż gruby?',
         'Czy potrafisz policzyć opór oporników połączonych szeregowo i równolegle?'] },
-  { id: 'faraday', n: 'Michael Faraday', y: [1791, 1867], f: 'f', e: 'ε = −dΦ/dt',
+  { id: 'faraday', n: 'Michael Faraday', y: [1791, 1867], f: 'n', e: 'ε = −dΦ/dt',
     d: 'Indukcja elektromagnetyczna, prądnica, klatka ekranująca, elektroliza.',
     q: ['Czy rozumiesz, dlaczego magnes poruszany w cewce wytwarza prąd?',
         'Czy potrafisz wyjaśnić, jak działa prądnica?',
@@ -161,7 +168,7 @@ const BASE = [
     q: ['Czy rozumiesz, że istnieje geometria, w której suma kątów trójkąta jest mniejsza niż 180°?',
         'Czy rozumiesz, dlaczego postulat o prostych równoległych nie wynika z pozostałych aksjomatów?',
         'Czy potrafisz wyobrazić sobie powierzchnię w kształcie siodła jako „płaszczyznę” z własną geometrią?'] },
-  { id: 'doppler', qf: ['f', 'a', 'f'], n: 'Christian Doppler', y: [1803, 1853], f: 'f', e: 'Δf',
+  { id: 'doppler', qf: ['u', 'a', 'f'], n: 'Christian Doppler', y: [1803, 1853], f: 'f', e: 'Δf',
     d: 'Zmiana częstotliwości fali przy ruchu źródła lub obserwatora.',
     q: ['Czy rozumiesz, dlaczego syrena karetki zmienia ton, gdy cię mija?',
         'Czy rozumiesz, jak przesunięcie światła ku czerwieni zdradza oddalanie się galaktyk?',
@@ -176,7 +183,7 @@ const BASE = [
     q: ['Czy potrafisz wypełnić tabelę prawdy dla „i”, „lub”, „nie”?',
         'Czy rozumiesz, dlaczego komputery mogą wszystko liczyć na samych zerach i jedynkach?',
         'Czy potrafisz przekształcić wyrażenie „nie (A i B)” w równoważne?'] },
-  { id: 'lovelace', n: 'Ada Lovelace', y: [1815, 1852], f: 'i', e: 'for',
+  { id: 'lovelace', qf: ['i', 'u', 'i'], n: 'Ada Lovelace', y: [1815, 1852], f: 'i', e: 'for',
     d: 'Pierwszy opublikowany algorytm dla maszyny analitycznej; idea, że maszyny przetwarzają symbole, nie tylko liczby.',
     q: ['Czy potrafisz napisać prosty program?',
         'Czy rozumiesz, że maszyna może przetwarzać nie tylko liczby, ale też symbole, np. nuty?',
@@ -186,7 +193,7 @@ const BASE = [
     q: ['Czy rozumiesz, że przestrzeń może być zakrzywiona?',
         'Czy rozumiesz całkę jako sumę coraz cieńszych prostokątów?',
         'Czy wiesz, że rozmieszczenie liczb pierwszych wiąże się z miejscami zerowymi pewnej funkcji?'] },
-  { id: 'maxwell', n: 'James Clerk Maxwell', y: [1831, 1879], f: 'f', e: '∇·E',
+  { id: 'maxwell', qf: ['n', 'n', 'f'], n: 'James Clerk Maxwell', y: [1831, 1879], f: 'f', e: '∇·E',
     d: 'Równania elektromagnetyzmu, światło jako fala elektromagnetyczna, rozkład prędkości cząsteczek gazu.',
     q: ['Czy rozumiesz, że światło jest falą elektromagnetyczną?',
         'Czy potrafisz wyjaśnić, jak fale radiowe przenoszą sygnał?',
@@ -211,7 +218,7 @@ const BASE = [
     q: ['Czy rozumiesz, że drobna zmiana warunków początkowych może dać zupełnie inny wynik?',
         'Czy rozumiesz, dlaczego ruchu trzech ciał nie da się w ogólności opisać jednym wzorem?',
         'Czy rozumiesz, w jakim sensie kubek z uchem i obwarzanek są „tym samym” kształtem?'] },
-  { id: 'tesla', n: 'Nikola Tesla', y: [1856, 1943], f: 'f', e: 'AC',
+  { id: 'tesla', qf: ['n', 'e', 'n'], n: 'Nikola Tesla', y: [1856, 1943], f: 'n', e: 'AC',
     d: 'Prąd przemienny, silnik indukcyjny, wirujące pole magnetyczne.',
     q: ['Czy rozumiesz różnicę między prądem stałym a przemiennym?',
         'Czy potrafisz wyjaśnić, jak wirujące pole magnetyczne napędza silnik?',
@@ -311,15 +318,15 @@ const BASE = [
     q: ['Czy rozumiesz, jak tysiące losowych prób pozwalają oszacować trudny wynik?',
         'Czy dostrzegasz wzory w liczbach pierwszych ułożonych spiralnie?',
         'Czy rozumiesz, czym jest automat komórkowy?'] },
-  { id: 'turing', qf: ['l', 'i', 'i'], n: 'Alan Turing', y: [1912, 1954], f: 'i', e: '▢ 0 1',
+  { id: 'turing', qf: ['l', 'i', 'k'], n: 'Alan Turing', y: [1912, 1954], f: 'i', e: '▢ 0 1',
     d: 'Maszyna Turinga, nierozstrzygalność problemu stopu, test inteligencji maszyn, łamanie szyfrów.',
     q: ['Czy rozumiesz, że nie istnieje program rozstrzygający, czy dowolny inny program kiedyś się zatrzyma?',
         'Czy potrafisz opisać maszynę, która czyta i zapisuje taśmę symbol po symbolu?',
-        'Czy potrafisz zaproponować sposób sprawdzenia, czy rozmawiasz z maszyną, czy z człowiekiem?'] },
-  { id: 'shannon', qf: ['i', 'i', 'l'], n: 'Claude Shannon', y: [1916, 2001], f: 'i', e: 'bit',
+        'Czy rozumiesz, jak przewidywalne fragmenty wiadomości (np. powitania) pomagały łamać szyfr maszynowy?'] },
+  { id: 'shannon', qf: ['i', 'k', 'l'], n: 'Claude Shannon', y: [1916, 2001], f: 'i', e: 'bit',
     d: 'Teoria informacji, entropia informacyjna, obwody przełączające jako logika Boole’a.',
     q: ['Czy rozumiesz, czym jest bit informacji?',
-        'Czy rozumiesz, dlaczego tekst da się skompresować, a losowego szumu nie?',
+        'Czy rozumiesz, dlaczego szyfr z losowym kluczem tak długim jak wiadomość jest nie do złamania?',
         'Czy potrafisz zbudować bramkę logiczną z przełączników?'] },
   { id: 'feynman', n: 'Richard Feynman', y: [1918, 1988], f: 'f', e: '⟿',
     d: 'Elektrodynamika kwantowa, diagramy oddziaływań, całki po trajektoriach.',
@@ -343,19 +350,25 @@ const BASE = [
         'Czy rozumiesz argumenty za tym, że Wszechświat miał początek?'] },
 ];
 
-export const SCIENTISTS = [...BASE, ...MATEMATYKA, ...FIZYKA, ...OPTYKA, ...LOGIKA, ...FILOZOFIA, ...CHEMIA, ...BIOLOGIA, ...MEDYCYNA, ...INFORMATYKA, ...ASTRONOMIA, ...LITERATURA];
+export const SCIENTISTS = [...BASE, ...MATEMATYKA, ...FIZYKA, ...OPTYKA, ...LOGIKA, ...FILOZOFIA, ...CHEMIA, ...BIOLOGIA, ...MEDYCYNA, ...KRYPTOGRAFIA, ...ZIEMIA, ...INZYNIERIA, ...KOSMONAUTYKA, ...MUZYKA, ...ELEKTRYCZNOSC, ...INFORMATYKA, ...ASTRONOMIA, ...LITERATURA];
 
 export const FIELDS = {
   m: { name: 'Matematyka', color: '#e8b04b' },
   f: { name: 'Fizyka', color: '#5fb3e8' },
   o: { name: 'Optyka', color: '#f2e15c' },
+  n: { name: 'Elektromagnetyzm', color: '#7c5cff' },
   l: { name: 'Logika', color: '#c27be8' },
   p: { name: 'Filozofia', color: '#d8c3a5' },
   c: { name: 'Chemia', color: '#5fd38a' },
   b: { name: 'Biologia', color: '#a8d65c' },
   d: { name: 'Medycyna', color: '#e5534b' },
+  g: { name: 'Nauki o Ziemi', color: '#b07d4f' },
   i: { name: 'Informatyka', color: '#ef7d63' },
+  k: { name: 'Kryptografia', color: '#94a3b8' },
+  e: { name: 'Inżynieria', color: '#a3b18a' },
   a: { name: 'Astronomia', color: '#f27fb8' },
+  r: { name: 'Kosmonautyka', color: '#ff9f43' },
+  u: { name: 'Muzyka i akustyka', color: '#ff6fd8' },
   s: { name: 'Literatura i SF', color: '#4fd1c5' },
 };
 

@@ -1,9 +1,9 @@
 // Informatyka (f: 'i'). Lovelace, Turing, Shannon i von Neumann są w scientists.js.
 export default [
-  { id: 'babbage', n: 'Charles Babbage', y: [1791, 1871], f: 'i', e: '⚙',
+  { id: 'babbage', qf: ['e', 'k', 'i'], n: 'Charles Babbage', y: [1791, 1871], f: 'i', e: '⚙',
     d: 'Projekty maszyny różnicowej i analitycznej, pierwszego programowalnego komputera mechanicznego.',
     q: ['Czy rozumiesz, że komputer może być czysto mechaniczny, zbudowany z zębatek?',
-        'Czy potrafisz wyjaśnić, czym różni się kalkulator od programowalnego komputera?',
+        'Czy rozumiesz, jak szyfr z powtarzającym się kluczem można złamać, szukając powtórzeń w szyfrogramie?',
         'Czy rozumiesz, jak tablicę wartości wielomianu można liczyć samymi dodawaniami?'] },
   { id: 'hopper', n: 'Grace Hopper', y: [1906, 1992], f: 'i', e: 'bug',
     d: 'Pierwszy kompilator, język COBOL, upowszechnienie słowa „bug”.',

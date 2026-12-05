@@ -24,16 +24,23 @@ export const DONT_KNOW = { key: 'd', label: t('dontKnow') };
 
 // Pula zadań uczonego: zadanie tekstowe + warianty „uzupełnij wzór”.
 // Zadanie może mieć własną dziedzinę (pole f), domyślnie dziedzinę główną uczonego.
-function taskPool(s) {
+// ref identyfikuje zadanie niezależnie od języka i kolejności opcji (potrzebne przy zapisie postępu).
+export function taskPool(s) {
   const pool = [];
   const c = CALC[s.id];
-  if (c) pool.push({ text: c.t, o: c.o, f: c.f || s.f });
-  for (const x of FORMULAS[s.id] || []) pool.push({ text: t('fillFormula'), formula: x.f, o: x.o, f: x.fd || s.f });
+  if (c) pool.push({ ref: 'c', text: c.t, o: c.o, f: c.f || s.f });
+  (FORMULAS[s.id] || []).forEach((x, i) => pool.push({ ref: `f${i}`, text: t('fillFormula'), formula: x.f, o: x.o, f: x.fd || s.f }));
   return pool;
 }
 
+// Buduje pytanie-zadanie z losową kolejnością odpowiedzi.
+export function makeTask(s, x) {
+  const options = shuffle(x.o);
+  return { sid: s.id, type: 'calc', task: x.ref, f: x.f, text: x.text, formula: x.formula, options, correct: options.indexOf(x.o[0]) };
+}
+
 // Pytania uczonego z wybranych dziedzin (każde pytanie ma swoją dziedzinę).
-function selfQuestions(s, fields) {
+export function selfQuestions(s, fields) {
   return s.q.map((text, i) => ({ sid: s.id, text, idx: i, type: 'self', f: questionField(s, i) }))
     .filter(q => !fields || fields.includes(q.f));
 }
@@ -57,9 +64,7 @@ export function buildQuestions(levelKey, withCalc = false, fields = null) {
     if (!qs.length) continue;
     const tasks = withCalc ? taskPool(s).filter(x => !fields || fields.includes(x.f)) : [];
     if (tasks.length && (qs.length > 1 || Math.random() < 0.5)) {
-      const x = tasks[Math.floor(Math.random() * tasks.length)];
-      const options = shuffle(x.o);
-      qs[qs.length - 1] = { sid: s.id, type: 'calc', f: x.f, text: x.text, formula: x.formula, options, correct: options.indexOf(x.o[0]) };
+      qs[qs.length - 1] = makeTask(s, tasks[Math.floor(Math.random() * tasks.length)]);
     }
     pool.push(...qs);
   }
@@ -69,14 +74,16 @@ export function buildQuestions(levelKey, withCalc = false, fields = null) {
 export const calcCount = () => SCIENTISTS.reduce((n, s) => n + taskPool(s).length, 0);
 
 export class Quiz {
-  constructor(levelKey, withCalc = false, fields = null) {
+  constructor(levelKey, withCalc = false, fields = null, preset = null) {
     this.level = levelKey;
     this.withCalc = withCalc;
     this.fields = fields;
-    this.questions = buildQuestions(levelKey, withCalc, fields);
-    this.answers = new Array(this.questions.length).fill(null);
-    this.picks = new Array(this.questions.length).fill(null); // wybrana opcja w zadaniach calc
-    this.pos = 0;
+    this.id = Math.random().toString(36).slice(2, 10); // identyfikator sesji (do czyszczenia zapisu)
+    this.questions = preset ? preset.questions : buildQuestions(levelKey, withCalc, fields);
+    this.answers = preset ? preset.answers : new Array(this.questions.length).fill(null);
+    this.picks = preset ? preset.picks : new Array(this.questions.length).fill(null); // wybrana opcja w zadaniach calc
+    this.pos = preset ? preset.pos : 0;
+    if (preset?.id) this.id = preset.id;
   }
   get current() { return this.questions[this.pos]; }
   get done() { return this.pos >= this.questions.length; }

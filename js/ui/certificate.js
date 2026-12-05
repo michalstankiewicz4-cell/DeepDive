@@ -108,7 +108,8 @@ export async function drawCertificate(canvas, r, quiz, person) {
   ctx.fillText(desc, W / 2 - 340, 945);
 
   // wyniki w dziedzinach
-  const fs = Object.keys(r.fields);
+  // najwyżej 6 najmocniejszych dziedzin, żeby się zmieściły
+  const fs = Object.keys(r.fields).sort((a, b) => r.fields[b] - r.fields[a]).slice(0, 6);
   const colW = Math.min(300, 1700 / fs.length), x0 = W / 2 - (colW * fs.length) / 2;
   fs.forEach((k, i) => {
     const x = x0 + colW * i + colW / 2;

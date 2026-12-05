@@ -8,5 +8,8 @@ export default {
   euler:      [null, { f: 'V − E + F = □' }],
   grosseteste: [{ f: 'angle of incidence □ angle of reflection' }],
   harvey:     [{ f: 'cardiac output = stroke volume × □', o: ['heart rate', 'blood pressure', 'body mass'] }],
+  kirchhoff:  [{ f: 'ΣI<sub>in</sub> □ ΣI<sub>out</sub>' }],
+  ciolkowski: [{ f: 'Δv = vₑ · ln(m₀ / □)', o: ['m_f', 'm₀', 'vₑ'] }],
+  heron:      [{ f: 'A = √(s(s − a)(s − b)(s − □))' }],
   leavitt:    [{ f: 'brightness ∝ 1 / r<sup>□</sup>' }],
 };

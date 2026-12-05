@@ -1,6 +1,6 @@
 // Fizyka (f: 'f'), uzupełnienie: średniowiecze. Reszta w scientists.js.
 export default [
-  { id: 'shenkuo', n: 'Shen Kuo', y: [1031, 1095], f: 'f', e: 'N↑',
+  { id: 'shenkuo', qf: ['f', 'f', 'g'], n: 'Shen Kuo', y: [1031, 1095], f: 'f', e: 'N↑',
     d: 'Opis kompasu magnetycznego i deklinacji magnetycznej, obserwacje geologiczne i astronomiczne.',
     q: ['Czy rozumiesz, dlaczego igła magnetyczna ustawia się w kierunku północ–południe?',
         'Czy rozumiesz, że biegun magnetyczny nie pokrywa się z geograficznym?',

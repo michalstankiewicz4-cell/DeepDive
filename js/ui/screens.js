@@ -9,6 +9,8 @@ import { formatYears, era } from '../utils.js';
 import { openCertificate } from './certificate.js';
 import { shareResult, readSharedHash, clearHash } from './share.js';
 import { t } from '../i18n/index.js';
+import { VERSION } from '../version.js';
+import { saveLocal, readLocal, clearLocal, exportFile, importFile, deserialize, answeredIn, SaveError } from '../quiz/save.js';
 
 let app, keyHandler = null;
 let calcOn = false; // stan przełącznika na czas sesji (bez zapisywania)
@@ -50,6 +52,8 @@ export function showStart() {
     <p class="lead">${t('intro2')}</p>
     <p class="disclaimer">${t('disclaimer')}</p>
     <p class="privacy">${t('privacy')}</p>
+    <div id="notice" class="notice" hidden></div>
+    ${resumeBanner()}
     <h2>${t('chooseFields')}</h2>
     <div class="fields">${Object.entries(FIELDS).map(([k, f]) =>
       `<button class="tag big field-toggle${chosenFields.includes(k) ? ' on' : ''}" data-f="${k}" style="--c:${f.color}"
@@ -62,7 +66,11 @@ export function showStart() {
     <div class="levels">${Object.entries(LEVELS).map(([k, l]) =>
       `<button class="level" data-level="${k}"><b>${l.name}</b>
         <span>${l.desc} · <span class="qcount" data-level="${k}"></span> ${t('questions')}</span></button>`).join('')}</div>
-    <button class="link" id="go-pantheon">${t('seeAll', { n: SCIENTISTS.length })}</button>
+    <div class="start-links">
+      <button class="link" id="go-pantheon">${t('seeAll', { n: SCIENTISTS.length })}</button>
+      <button class="link" id="import">${t('importBtn')}</button>
+      <input type="file" id="import-file" accept="application/json,.json" hidden>
+    </div>
   </section>`;
   const calcBox = app.querySelector('#with-calc');
   calcBox.onchange = () => { calcOn = calcBox.checked; };
@@ -76,13 +84,68 @@ export function showStart() {
     updateCounts();
   });
   updateCounts();
-  app.querySelectorAll('.level').forEach(b => b.onclick = () =>
+  app.querySelectorAll('.levels .level').forEach(b => b.onclick = () =>
     showQuiz(new Quiz(b.dataset.level, calcBox.checked, Object.keys(FIELDS).filter(k => chosenFields.includes(k)))));
   app.querySelector('#go-pantheon').onclick = () => showPantheon();
+  const fileInput = app.querySelector('#import-file');
+  app.querySelector('#import').onclick = () => fileInput.click();
+  fileInput.onchange = async () => {
+    try { startRestored(await importFile(fileInput.files[0])); }
+    catch (e) { notice(errorText(e)); }
+    fileInput.value = '';
+  };
+  app.querySelector('#resume')?.addEventListener('click', () => {
+    try { startRestored(deserialize(readLocal())); }
+    catch (e) { notice(errorText(e)); }
+  });
+  app.querySelector('#discard')?.addEventListener('click', () => {
+    clearLocal(); app.querySelector('.resume')?.remove();
+  });
+}
+
+/* ---------- ZAPIS POSTĘPU ---------- */
+function resumeBanner() {
+  const d = readLocal();
+  if (!d || !Array.isArray(d.items)) return '';
+  const date = new Date(d.savedAt);
+  const when = isNaN(date) ? '' : date.toLocaleString(t('locale'), { dateStyle: 'medium', timeStyle: 'short' });
+  return `<div class="resume"><div><b>${t('resumeTitle')}</b>
+      <span class="muted">${t('resumeInfo', { a: answeredIn(d), n: d.items.length, d: when })}</span></div>
+    <div class="resume-actions"><button class="level cert-btn" id="resume"><b>${t('resume')}</b></button>
+      <button class="link" id="discard">${t('discard')}</button></div></div>`;
+}
+
+function errorText(e) {
+  const code = e instanceof SaveError ? e.message : 'broken';
+  return t({ notSave: 'errNotSave', schema: 'errSchema', empty: 'errEmpty' }[code] || 'errBroken');
+}
+
+function notice(msg) {
+  const el = app.querySelector('#notice');
+  if (!el) return;
+  el.textContent = msg; el.hidden = false;
+}
+
+function startRestored({ quiz, dropped, added, versionChanged, fromVersion }) {
+  const parts = [];
+  if (versionChanged) parts.push(t('restoredChanged', { from: fromVersion, to: VERSION }));
+  if (dropped) parts.push(t('droppedN', { n: dropped }));
+  if (added) parts.push(t('addedN', { n: added }));
+  if (versionChanged && !dropped && !added) parts.push(t('droppedNone'));
+  const msg = parts.join(' ');
+  if (quiz.done) return showAnalysis(quiz);
+  showQuiz(quiz, msg);
+}
+
+function toast(el, msg) {
+  if (!el) return;
+  el.textContent = msg; el.hidden = false;
+  clearTimeout(el._t); el._t = setTimeout(() => { el.hidden = true; }, 4000);
 }
 
 /* ---------- QUIZ ---------- */
-function showQuiz(quiz) {
+function showQuiz(quiz, startMsg = '') {
+  let pendingMsg = startMsg;
   const render = () => {
     if (quiz.done) return showAnalysis(quiz);
     const q = quiz.current, n = quiz.questions.length;
@@ -100,14 +163,23 @@ function showQuiz(quiz) {
       ${answersHtml}
       <div class="qnav">
         <button class="link" id="back" ${quiz.pos ? '' : 'disabled'}>${t('back')}</button>
+        <span class="save-btns">
+          <button class="link" id="save">${t('saveLocal')}</button>
+          <button class="link" id="export">${t('saveExport')}</button>
+        </span>
         <button class="link" id="finish" ${quiz.answeredCount >= 10 ? '' : 'disabled'}
           title="${t('finishTitle')}">${t('finish')}</button>
       </div>
+      <div id="qtoast" class="toast" hidden></div>
       <p class="hint">${q.type === 'calc' ? t('hintCalc') : t('hintSelf')}</p></section>`;
     app.querySelectorAll('.ans[data-v]').forEach(b => b.onclick = () => { quiz.answer(+b.dataset.v); next(); });
     app.querySelectorAll('.ans[data-pick]').forEach(b => b.onclick = () => pickCalc(+b.dataset.pick));
     app.querySelector('#back').onclick = () => { if (!locked) { quiz.back(); render(); } };
     app.querySelector('#finish').onclick = () => showAnalysis(quiz);
+    const qtoast = app.querySelector('#qtoast');
+    app.querySelector('#save').onclick = () => toast(qtoast, saveLocal(quiz) ? t('saved') : t('saveFailed'));
+    app.querySelector('#export').onclick = () => { exportFile(quiz); toast(qtoast, t('exported')); };
+    if (pendingMsg) { toast(qtoast, pendingMsg); pendingMsg = ''; }
   };
   const next = () => (quiz.done ? showAnalysis(quiz) : render());
   let locked = false;
@@ -166,6 +238,7 @@ function showResults(quiz) {
   setKeys(null);
   const r = score(quiz);
   if (!r.winner) return showStart();
+  clearLocal(quiz.id); // quiz ukończony: zapis tej sesji nie jest już potrzebny
   const w = r.winner.s, pct = Math.round(r.winner.pct * 100);
   const top = r.ranking.slice(1, 6);
   app.innerHTML = `<section class="screen results">
