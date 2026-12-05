@@ -75,4 +75,6 @@ export const FORMULAS = {
   hertz:       [{ f: 'c = λ · □', o: ['f', 'T', 'v'] }],
   fahrenheit:  [{ f: 'F = C · 9/5 + □', o: ['32', '273', '100'] }],
   torricelli:  [{ f: 'p = ρ · g · □', o: ['h', 'V', 'm'] }],
+  madhava:     [{ f: 'π/4 = 1 − 1/3 + 1/5 − 1/□ + …', o: ['7', '6', '9'] }],
+  regiomontanus:[{ f: 'sin²α + cos²α = □', o: ['1', '0', '2'] }],
 };

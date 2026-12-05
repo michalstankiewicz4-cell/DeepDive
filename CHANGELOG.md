@@ -3,6 +3,13 @@
 Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersje: [SemVer](https://semver.org/lang/pl/).
 Numer wersji trzymany jest w `js/version.js`.
 
+## [1.14.0] – 2026-12-05
+### Dodane
+- 25 postaci wypełniających oś czasu przed XVI wiekiem (razem 273): Imhotep, Enheduanna, Ahmes, Anaksymander, Mozi, Arystarch z Samos, Ktesibios, Lukrecjusz, Witruwiusz, Pliniusz Starszy, Cai Lun, Zhang Heng, Beda Czcigodny, Dżabir ibn Hajjan, ar-Razi, Gerbert z Aurillac, al-Dżazari, Ibn an-Nafis, Roger Bacon, Ramon Llull, Ibn Chaldun, Madhava, Gutenberg, Regiomontanus, Wojciech z Brudzewa (`js/data/fields/dawni.js`).
+### Zmienione
+- Oś czasu sięga XXVIII w. p.n.e.: trzy odcinki skali (do 700 r. p.n.e. mocno ściśnięty, do 1400 r. średni, nowożytność szeroka).
+- Oś czasu ma ograniczoną wysokość z przewijaniem w obu kierunkach i etykietami lat także u góry; przewija się do Twojego uczonego.
+
 ## [1.13.0] – 2026-12-05
 ### Dodane
 - Cztery nowe dziedziny (razem 21) i 32 nowe postaci (razem 248):

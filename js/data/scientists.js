@@ -26,6 +26,7 @@ import METEOROLOGIA from './fields/meteorologia.js';
 import JEZYKOZNAWSTWO from './fields/jezykoznawstwo.js';
 import PSYCHOLOGIA from './fields/psychologia.js';
 import EKONOMIA from './fields/ekonomia.js';
+import DAWNI from './fields/dawni.js';
 
 const BASE = [
   { id: 'tales', n: 'Tales z Miletu', y: [-624, -546], a: 1, f: 'm', e: '∠90°',
@@ -355,7 +356,7 @@ const BASE = [
         'Czy rozumiesz argumenty za tym, że Wszechświat miał początek?'] },
 ];
 
-export const SCIENTISTS = [...BASE, ...MATEMATYKA, ...FIZYKA, ...OPTYKA, ...LOGIKA, ...FILOZOFIA, ...CHEMIA, ...BIOLOGIA, ...MEDYCYNA, ...KRYPTOGRAFIA, ...ZIEMIA, ...INZYNIERIA, ...KOSMONAUTYKA, ...MUZYKA, ...ELEKTRYCZNOSC, ...METEOROLOGIA, ...JEZYKOZNAWSTWO, ...PSYCHOLOGIA, ...EKONOMIA, ...INFORMATYKA, ...ASTRONOMIA, ...LITERATURA];
+export const SCIENTISTS = [...BASE, ...MATEMATYKA, ...FIZYKA, ...OPTYKA, ...LOGIKA, ...FILOZOFIA, ...CHEMIA, ...BIOLOGIA, ...MEDYCYNA, ...KRYPTOGRAFIA, ...ZIEMIA, ...INZYNIERIA, ...KOSMONAUTYKA, ...MUZYKA, ...ELEKTRYCZNOSC, ...METEOROLOGIA, ...JEZYKOZNAWSTWO, ...PSYCHOLOGIA, ...EKONOMIA, ...DAWNI, ...INFORMATYKA, ...ASTRONOMIA, ...LITERATURA];
 
 export const FIELDS = {
   m: { name: 'Matematyka', color: '#e8b04b' },

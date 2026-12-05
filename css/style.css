@@ -248,3 +248,7 @@ footer a:hover { color: var(--gold); }
 @media (max-width: 600px) { .qnav { flex-wrap: wrap; justify-content: center; } .save-btns { order: 3; width: 100%; justify-content: center; } }
 
 .save-btns .link[hidden] { display: none; }
+
+/* oś czasu: ograniczona wysokość, przewijanie w obu kierunkach */
+.tl-scroll { max-height: 70vh; overflow: auto; }
+.tl-note { fill: var(--gold); opacity: .7; font-style: italic; }

@@ -3,13 +3,26 @@ import { SCIENTISTS, FIELDS } from '../data/scientists.js';
 import { formatYears } from '../utils.js';
 import { t } from '../i18n/index.js';
 
-const Y0 = -650, YB = 1400, Y1 = 2030, BREAK = 0.24;
+// Trzy odcinki skali: najdawniejsze czasy mocno ściśnięte, starożytność i średniowiecze średnio, nowożytność szeroko.
+const SEGMENTS = [
+  { from: -2800, to: -700, share: 0.07 },
+  { from: -700, to: 1400, share: 0.27 },
+  { from: 1400, to: 2030, share: 0.66 },
+];
+const BREAKS = [-700, 1400];
 
 export function renderTimeline(container, { pctById = {}, winnerId = null, onPick } = {}) {
-  const W = 2400, PAD = 30, LANE = 26, TOP = 40;
-  const x = y => PAD + (W - 2 * PAD) * (y < YB
-    ? BREAK * (y - Y0) / (YB - Y0)
-    : BREAK + (1 - BREAK) * (y - YB) / (Y1 - YB));
+  const W = 3000, PAD = 30, LANE = 22, TOP = 62;
+  const x = y => {
+    let acc = 0;
+    for (const sg of SEGMENTS) {
+      if (y <= sg.to || sg === SEGMENTS[SEGMENTS.length - 1]) {
+        const r = Math.max(0, Math.min(1, (y - sg.from) / (sg.to - sg.from)));
+        return PAD + (W - 2 * PAD) * (acc + sg.share * r);
+      }
+      acc += sg.share;
+    }
+  };
 
   const items = SCIENTISTS.slice().sort((a, b) => a.y[0] - b.y[0]);
   const laneEnds = [];
@@ -23,9 +36,10 @@ export function renderTimeline(container, { pctById = {}, winnerId = null, onPic
   });
   const H = TOP + laneEnds.length * LANE + 40;
 
-  const ticks = [-600, -400, -200, 1, 200, 400, 600, 800, 1000, 1200, 1400,
+  const ticks = [-2500, -1500, -600, -400, -200, 1, 200, 400, 600, 800, 1000, 1200, 1400,
     1500, 1600, 1700, 1800, 1900, 2000];
   const tickSvg = ticks.map(y => `<g><line x1="${x(y)}" x2="${x(y)}" y1="${TOP - 10}" y2="${H - 26}" class="tl-grid"/>
+    <text x="${x(y)}" y="16" class="tl-tick" text-anchor="middle">${y < 0 ? -y + ' ' + t('bc') : y}</text>
     <text x="${x(y)}" y="${H - 10}" class="tl-tick" text-anchor="middle">${y < 0 ? -y + ' ' + t('bc') : y}</text></g>`).join('');
 
   const bars = placed.map(({ s, x1, x2, lane }) => {
@@ -40,8 +54,9 @@ export function renderTimeline(container, { pctById = {}, winnerId = null, onPic
   }).join('');
 
   container.innerHTML = `<div class="tl-scroll"><svg class="timeline" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">
-    <line x1="${x(YB)}" x2="${x(YB)}" y1="${TOP - 20}" y2="${H - 26}" class="tl-break"/>
-    <text x="${x(YB) + 6}" y="${TOP - 24}" class="tl-tick">${t('scaleNote')}</text>
+    ${BREAKS.map(b => `<line x1="${x(b)}" x2="${x(b)}" y1="${TOP - 20}" y2="${H - 26}" class="tl-break"/>`).join('')}
+    <text x="${x(1400) + 6}" y="36" class="tl-tick tl-note">${t('scaleNote')}</text>
+    <text x="${x(-700) + 6}" y="36" class="tl-tick tl-note">${t('scaleNoteOld')}</text>
     ${tickSvg}${bars}</svg></div>`;
 
   container.querySelectorAll('.tl-item').forEach(g =>
@@ -50,6 +65,8 @@ export function renderTimeline(container, { pctById = {}, winnerId = null, onPic
   const win = container.querySelector('.tl-win');
   if (win) {
     const sc = container.querySelector('.tl-scroll');
-    sc.scrollLeft = Math.max(0, win.getBBox().x - sc.clientWidth / 2);
+    const bb = win.getBBox();
+    sc.scrollLeft = Math.max(0, bb.x - sc.clientWidth / 2);
+    sc.scrollTop = Math.max(0, bb.y - sc.clientHeight / 2);
   }
 }
