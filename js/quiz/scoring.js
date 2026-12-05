@@ -28,5 +28,10 @@ export function score(quiz) {
 
   const pctById = Object.fromEntries(ranking.map(r => [r.s.id, r.pct]));
   const total = ranking.reduce((t, r) => t + r.got, 0) / Math.max(1, ranking.reduce((t, r) => t + r.max, 0));
-  return { ranking, fields, pctById, total, winner: ranking[0] || null };
+  let calcAsked = 0, calcRight = 0;
+  quiz.questions.forEach((q, i) => {
+    if (q.type !== 'calc' || quiz.answers[i] === null) return;
+    calcAsked++; if (quiz.answers[i] === 2) calcRight++;
+  });
+  return { ranking, fields, pctById, total, winner: ranking[0] || null, calc: { asked: calcAsked, right: calcRight } };
 }

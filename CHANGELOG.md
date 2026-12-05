@@ -3,6 +3,17 @@
 Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersje: [SemVer](https://semver.org/lang/pl/).
 Numer wersji trzymany jest w `js/version.js`.
 
+## [1.4.0] – 2026-12-05
+### Dodane
+- Tryb „Z obliczeniami”: część pytań zamienia się w zadania z odpowiedziami a/b/c i „Nie wiem”; długość quizu się nie zmienia
+  (zadanie zastępuje jedno pytanie uczonego, w trybie szybkim losowo połowę).
+- 65 prostych zadań tekstowych (`js/data/calc.js`) i zadania „uzupełnij wzór” z luką na liczbę, literę lub znak,
+  np. E = mc^□, □ = mc², E □ mc² (`js/data/formulas.js`).
+- Dobra odpowiedź 2 pkt, zła lub „Nie wiem” 0 pkt, liczone do dopasowania uczonego.
+- Po odpowiedzi chwilowe podświetlenie dobrej (zielona) i złej (czerwona) opcji; podsumowanie zadań w wyniku.
+### Zmienione
+- Intro: autorzy algorytmu frenologicznego (Gall i Spurzheim); dopisek, że liczenie jest tylko w trybie z obliczeniami.
+
 ## [1.3.2] – 2026-12-05
 ### Zmienione
 - Lepsze dopasowanie do telefonów: szerokie przyciski odpowiedzi, karty w wąskich ekranach, brak skrótów klawiszowych i „przyklejonego” hovera na dotyku.

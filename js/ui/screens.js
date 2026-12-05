@@ -1,6 +1,6 @@
 // Ekrany aplikacji: start, quiz, wynik, panteon.
 import { SCIENTISTS, FIELDS, byId } from '../data/scientists.js';
-import { Quiz, ANSWERS, LEVELS } from '../quiz/engine.js';
+import { Quiz, ANSWERS, LEVELS, CALC_LETTERS, DONT_KNOW, calcCount } from '../quiz/engine.js';
 import { score } from '../quiz/scoring.js';
 import { renderTimeline } from './timeline.js';
 import { cardHtml } from './card.js';
@@ -8,6 +8,7 @@ import { medallion } from './medallion.js';
 import { formatYears, era } from '../utils.js';
 
 let app, keyHandler = null;
+let calcOn = false; // stan przełącznika na czas sesji (bez zapisywania)
 
 function setKeys(fn) {
   if (keyHandler) document.removeEventListener('keydown', keyHandler);
@@ -24,11 +25,11 @@ export function showStart() {
   app.innerHTML = `<section class="screen start">
     <h1>Kim byłeś w poprzednim życiu?</h1>
     <p class="lead">…ale najpierw odpowiedz na kilka prostych pytań, a nasz specjalny
-      <strong>algorytm frenologiczny</strong> (opatentowany w 1823 roku, skalibrowany na trzech czaszkach
+      <strong>algorytm frenologiczny</strong> (opatentowany w 1823 roku przez Franza Josepha Galla we współpracy z Johannem Spurzheimem, skalibrowany na trzech czaszkach
       i jednym arbuzie) obliczy, czyja genialna dusza mieszkała w Twojej głowie, zanim przeprowadziłeś się
       tam Ty i zacząłeś oglądać seriale.</p>
     <p class="lead">Badanie obejmuje <strong>trzy dziedziny: matematykę, fizykę i logikę</strong>.
-      Niczego nie musisz liczyć, bo algorytm liczy za Ciebie, wyczuwając guzy rozumu przez ekran
+      W wersji podstawowej niczego nie musisz liczyć, bo algorytm liczy za Ciebie, wyczuwając guzy rozumu przez ekran
       (dla lepszego kontaktu możesz przyłożyć czoło do monitora). Pytania są wymieszane, żeby duchy uczonych
       nie podpowiadały. Odpowiadaj szczerze: duchy uczonych wyczuwają ściemę szybciej niż recenzenci.</p>
     <p class="disclaimer">Frenologia jest pseudonauką. Ten quiz też. Ale przynajmniej o tym wie.</p>
@@ -38,12 +39,19 @@ export function showStart() {
     <div class="fields">${Object.entries(FIELDS).map(([k, f]) =>
       `<span class="tag big" style="--c:${f.color}">${f.name} · ${counts[k]}</span>`).join('')}</div>
     <h2>Wybierz długość</h2>
+    <label class="toggle"><input type="checkbox" id="with-calc" ${calcOn ? 'checked' : ''}>
+      <span class="switch"></span>
+      <span><b>Z obliczeniami</b> · część pytań zamienia się w proste zadania i luki we wzorach
+        (np. E = mc<sup>□</sup>) z odpowiedziami a/b/c. W bazie ${calcCount()} zadań. Quiz nie robi się dłuższy,
+        za to algorytm frenologiczny przestaje wierzyć na słowo i zaczyna sprawdzać.</span></label>
     <div class="levels">${Object.entries(LEVELS).map(([k, l]) =>
       `<button class="level" data-level="${k}"><b>${l.name}</b>
         <span>${l.desc} · ${SCIENTISTS.length * l.perScientist} pytań</span></button>`).join('')}</div>
     <button class="link" id="go-pantheon">Zobacz wszystkich uczonych (${SCIENTISTS.length}) i oś czasu →</button>
   </section>`;
-  app.querySelectorAll('.level').forEach(b => b.onclick = () => showQuiz(new Quiz(b.dataset.level)));
+  const calcBox = app.querySelector('#with-calc');
+  calcBox.onchange = () => { calcOn = calcBox.checked; };
+  app.querySelectorAll('.level').forEach(b => b.onclick = () => showQuiz(new Quiz(b.dataset.level, calcBox.checked)));
   app.querySelector('#go-pantheon').onclick = () => showPantheon();
 }
 
@@ -52,27 +60,55 @@ function showQuiz(quiz) {
   const render = () => {
     if (quiz.done) return showAnalysis(quiz);
     const q = quiz.current, n = quiz.questions.length;
+    const answersHtml = q.type === 'calc'
+      ? `<div class="answers calc">${q.options.map((o, i) =>
+          `<button class="ans opt" data-pick="${i}"><kbd>${CALC_LETTERS[i]}</kbd><span class="letter">${CALC_LETTERS[i]})</span> ${o}</button>`).join('')}
+          <button class="ans opt dunno" data-pick="-1"><kbd>${DONT_KNOW.key}</kbd>${DONT_KNOW.label}</button></div>`
+      : `<div class="answers">${ANSWERS.map(a =>
+          `<button class="ans" data-v="${a.value}"><kbd>${a.key}</kbd>${a.label}</button>`).join('')}</div>`;
     app.innerHTML = `<section class="screen quiz">
       <div class="progress"><div style="width:${(quiz.pos / n) * 100}%"></div></div>
-      <div class="qmeta">Pytanie ${quiz.pos + 1} / ${n}</div>
-      <h2 class="question">${q.text}</h2>
-      <div class="answers">${ANSWERS.map(a =>
-        `<button class="ans" data-v="${a.value}"><kbd>${a.key}</kbd>${a.label}</button>`).join('')}</div>
+      <div class="qmeta">Pytanie ${quiz.pos + 1} / ${n}${q.type === 'calc' ? ' · <span class="calc-badge">zadanie</span>' : ''}</div>
+      <h2 class="question${q.formula ? ' short' : ''}">${q.text}</h2>
+      ${q.formula ? `<div class="formula">${q.formula.replace('□', '<span class="gap">□</span>')}</div>` : ''}
+      ${answersHtml}
       <div class="qnav">
         <button class="link" id="back" ${quiz.pos ? '' : 'disabled'}>← Wstecz</button>
         <button class="link" id="finish" ${quiz.answeredCount >= 10 ? '' : 'disabled'}
           title="Dostępne po 10 odpowiedziach">Zakończ i pokaż wynik</button>
       </div>
-      <p class="hint">Skróty: 1 / 2 / 3, Backspace = wstecz</p></section>`;
-    app.querySelectorAll('.ans').forEach(b => b.onclick = () => { quiz.answer(+b.dataset.v); render(); });
-    app.querySelector('#back').onclick = () => { quiz.back(); render(); };
+      <p class="hint">Skróty: ${q.type === 'calc' ? 'a / b / c, d = nie wiem' : '1 / 2 / 3'}, Backspace = wstecz</p></section>`;
+    app.querySelectorAll('.ans[data-v]').forEach(b => b.onclick = () => { quiz.answer(+b.dataset.v); next(); });
+    app.querySelectorAll('.ans[data-pick]').forEach(b => b.onclick = () => pickCalc(+b.dataset.pick));
+    app.querySelector('#back').onclick = () => { if (!locked) { quiz.back(); render(); } };
     app.querySelector('#finish').onclick = () => showAnalysis(quiz);
   };
   const next = () => (quiz.done ? showAnalysis(quiz) : render());
+  let locked = false;
+  // Zadanie: pokaż przez chwilę dobrą (zielona) i złą (czerwona) odpowiedź, potem dalej.
+  const pickCalc = pick => {
+    if (locked) return;
+    locked = true;
+    const q = quiz.current;
+    app.querySelectorAll('.ans[data-pick]').forEach(b => {
+      const i = +b.dataset.pick;
+      b.disabled = true;
+      if (i === q.correct) b.classList.add('right');
+      else if (i === pick) b.classList.add('wrong');
+    });
+    setTimeout(() => { locked = false; quiz.answerCalc(pick); next(); }, pick === q.correct ? 600 : 1100);
+  };
   setKeys(e => {
-    const a = ANSWERS.find(x => x.key === e.key);
+    if (locked) return;
+    const q = quiz.current;
+    if (q && q.type === 'calc') {
+      const i = CALC_LETTERS.indexOf(e.key.toLowerCase());
+      if (i !== -1 && i < q.options.length) return pickCalc(i);
+      if (e.key.toLowerCase() === DONT_KNOW.key) return pickCalc(-1);
+    }
+    const a = q && q.type !== 'calc' && ANSWERS.find(x => x.key === e.key);
     if (a) { quiz.answer(a.value); next(); }
-    else if (e.key === 'Backspace') { e.preventDefault(); quiz.back(); render(); }
+    else if (e.key === 'Backspace') { e.preventDefault(); quiz.back(); next(); }
   });
   render();
 }
@@ -105,6 +141,12 @@ function showAnalysis(quiz) {
 }
 
 /* ---------- WYNIK ---------- */
+const calcVerdict = p =>
+  p >= 0.9 ? 'Czaszka gra jak liczydło. Algorytm jest pod wrażeniem.'
+  : p >= 0.7 ? 'Solidnie. Guzy rozumu wyraźnie wyczuwalne.'
+  : p >= 0.4 ? 'Nieźle, choć część guzów to chyba ślady po kanapie.'
+  : 'Algorytm podejrzewa, że w poprzednim życiu byłeś raczej teoretykiem.';
+
 function showResults(quiz) {
   setKeys(null);
   const r = score(quiz);
@@ -133,6 +175,7 @@ function showResults(quiz) {
       <div class="bar total"><span>Razem</span><div class="track"><div style="width:${r.total * 100}%"></div></div>
         <b>${Math.round(r.total * 100)}%</b></div>
     </div>
+    ${r.calc.asked ? `<p class="calc-sum">🧮 Zadania: <b>${r.calc.right} / ${r.calc.asked}</b> poprawnie. ${calcVerdict(r.calc.right / r.calc.asked)}</p>` : ''}
 
     <h2>Pokrewne dusze</h2>
     <div class="grid">${top.map(t => cardHtml(t.s, { pct: t.pct, size: 72 })).join('')}</div>
