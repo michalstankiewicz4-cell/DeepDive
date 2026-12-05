@@ -206,3 +206,7 @@ button.field-toggle:not(.on) { text-decoration: line-through; }
 .modal-card input:focus { outline: none; border-color: var(--gold); }
 #cert-canvas { width: 100%; height: auto; border-radius: 6px; box-shadow: 0 8px 30px rgba(0, 0, 0, .5); }
 .modal-card .actions { margin-top: 16px; }
+
+footer div + div { margin-top: 4px; }
+footer a { color: var(--muted); text-decoration: underline; text-underline-offset: 2px; }
+footer a:hover { color: var(--gold); }

@@ -3,6 +3,10 @@
 Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersje: [SemVer](https://semver.org/lang/pl/).
 Numer wersji trzymany jest w `js/version.js`.
 
+## [1.6.1] – 2026-12-05
+### Dodane
+- Stopka: autorzy (Michał Stankiewicz i Claude Opus 5.5) i link do kodu na GitHubie.
+
 ## [1.6.0] – 2026-12-05
 ### Dodane
 - Dziedzina „Literatura i SF” (13 postaci): Shelley, Verne, Wells, Żuławski, Čapek, Asimov, Herbert, Bradbury, Lem, Clarke, Dick, Le Guin, Adams.
