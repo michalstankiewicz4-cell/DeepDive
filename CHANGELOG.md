@@ -3,6 +3,10 @@
 Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersje: [SemVer](https://semver.org/lang/pl/).
 Numer wersji trzymany jest w `js/version.js`.
 
+## [1.10.1] – 2026-12-05
+### Dodane
+- Podpowiedź przy wyborze długości: mniej pytań przez wyłączenie dziedzin.
+
 ## [1.10.0] – 2026-12-05
 ### Dodane
 - Dziedzina „Biologia” (10 postaci): Hooke, Linneusz, Darwin, Mendel, Morgan, McClintock, Lorenz, Carson, Crick, Margulis.

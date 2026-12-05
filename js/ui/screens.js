@@ -58,6 +58,7 @@ export function showStart() {
     <label class="toggle"><input type="checkbox" id="with-calc" ${calcOn ? 'checked' : ''}>
       <span class="switch"></span>
       <span>${t('calcLabel', { n: calcCount() })}</span></label>
+    <p class="hint-line">${t('lengthHint')}</p>
     <div class="levels">${Object.entries(LEVELS).map(([k, l]) =>
       `<button class="level" data-level="${k}"><b>${l.name}</b>
         <span>${l.desc} · <span class="qcount" data-level="${k}"></span> ${t('questions')}</span></button>`).join('')}</div>

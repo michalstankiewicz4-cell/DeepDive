@@ -228,3 +228,5 @@ footer a:hover { color: var(--gold); }
 
 /* dziedziny dodatkowe */
 .tag.minor { opacity: .75; border-style: dashed; }
+
+.hint-line { font-size: 13px; color: var(--muted); font-style: italic; margin: 0 0 12px; }
